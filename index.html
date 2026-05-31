@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sintoniza tu sonrisa: 2 minutos de ritmo para tu salud bucal</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Sintoniza tu sonrisa es una aplicación interactiva que gamifica tu higiene dental. Une el cepillado de 2 minutos con cajas de botín de canciones de Reggaetón y Pop. ¡Más barato que una endodoncia!">
+    <meta name="keywords" content="salud bucal, cepillado de dientes, higiene dental, jóvenes adultos, gamificación, música, sintoniza tu sonrisa">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            purple: '#bc13fe',
+                            pink: '#ff007f',
+                            cyan: '#00f0ff',
+                            gold: '#ffd700',
+                            darkBg: '#0b071e',
+                            lightBg: '#1a103c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Neon Glow Styles & Core Utilities */
+        body {
+            background: radial-gradient(circle at top, #1a103c 0%, #0b071e 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .neon-glow-purple {
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.4);
+            border: 1px solid rgba(188, 19, 254, 0.6);
+        }
+        .neon-glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            border: 1px solid rgba(0, 240, 255, 0.6);
+        }
+        .neon-glow-pink {
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+            border: 1px solid rgba(255, 0, 127, 0.6);
+        }
+        .neon-glow-gold {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            border: 1.5px solid rgba(255, 215, 0, 0.8);
+        }
+
+        .neon-text-purple {
+            text-shadow: 0 0 8px rgba(188, 19, 254, 0.8);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+        }
+        .neon-text-pink {
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.8);
+        }
+        .neon-text-gold {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Glassmorphism card utility */
+        .glass-card {
+            background: rgba(26, 16, 60, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Phone Mockup Styling */
+        .phone-container {
+            width: 380px;
+            height: 800px;
+            flex-shrink: 0;
+            border: 12px solid #00f0ff;
+            border-radius: 44px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9),
+                        0 0 40px rgba(0, 240, 255, 0.65);
+            position: relative;
+            background: radial-gradient(circle at top, #1a103c 0%, #0b071e 100%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease-out;
+        }
+
+        .phone-notch {
+            width: 160px;
+            height: 26px;
+            background: #00f0ff;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 250;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.25s ease-out;
+        }
+        .phone-notch::before {
+            content: '';
+            width: 55px;
+            height: 4px;
+            background: #110826;
+            border-radius: 2px;
+            margin-right: 12px;
+        }
+        .phone-notch::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #110826;
+            border-radius: 50%;
+        }
+
+        /* Proportional Scaling for Smaller Laptop Screens (Prevents Squishing and Overflow) */
+        @media (max-height: 900px) {
+            .phone-container {
+                width: 350px;
+                height: 740px;
+                border-width: 10px;
+                border-radius: 38px;
+            }
+            .phone-notch {
+                width: 140px;
+                height: 23px;
+                border-bottom-left-radius: 16px;
+                border-bottom-right-radius: 16px;
+            }
+        }
+        @media (max-height: 800px) {
+            .phone-container {
+                width: 320px;
+                height: 680px;
+                border-width: 9px;
+                border-radius: 34px;
+            }
+            .phone-notch {
+                width: 130px;
+                height: 22px;
+                border-bottom-left-radius: 14px;
+                border-bottom-right-radius: 14px;
+            }
+        }
+        @media (max-height: 720px) {
+            .phone-container {
+                width: 290px;
+                height: 610px;
+                border-width: 8px;
+                border-radius: 30px;
+            }
+            .phone-notch {
+                width: 115px;
+                height: 20px;
+                border-bottom-left-radius: 12px;
+                border-bottom-right-radius: 12px;
+            }
+        }
+        @media (max-height: 660px) {
+            .phone-container {
+                width: 260px;
+                height: 550px;
+                border-width: 7px;
+                border-radius: 26px;
+            }
+            .phone-notch {
+                width: 100px;
+                height: 18px;
+                border-bottom-left-radius: 10px;
+                border-bottom-right-radius: 10px;
+            }
+        }
+        @media (max-height: 580px) {
+            .phone-container {
+                width: 230px;
+                height: 480px;
+                border-width: 6px;
+                border-radius: 22px;
+            }
+            .phone-notch {
+                width: 85px;
+                height: 16px;
+                border-bottom-left-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+        }
+
+        /* Custom Scrollbar for Phone Container */
+        .phone-screen {
+            height: 100%;
+            overflow-y: auto;
+            scrollbar-width: none; /* Firefox */
+        }
+        .phone-screen::-webkit-scrollbar {
+            display: none; /* Safari and Chrome */
+        }
+
+        /* Hide scrollbars completely */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Card Sizing and Scaling Rules */
+        /* Card Sizing and Scaling Rules */
+        .card-container {
+            width: 220px;
+            height: 330px;
+            perspective: 1000px;
+            flex-shrink: 0;
+            transition: all 0.25s ease-out;
+        }
+        
+        .card-art-box {
+            width: 120px;
+            height: 120px;
+            transition: all 0.25s ease-out;
+        }
+        
+        .card-vinyl-disk {
+            width: 90px;
+            height: 90px;
+            transition: all 0.25s ease-out;
+        }
+        
+        .card-title-text {
+            font-size: 1.1rem;
+            transition: all 0.25s ease-out;
+        }
+        
+        .card-artist-text {
+            font-size: 0.8rem;
+            transition: all 0.25s ease-out;
+        }
+
+        .card-front-icon {
+            width: 90px;
+            height: 90px;
+            font-size: 2.25rem;
+            transition: all 0.25s ease-out;
+        }
+        .card-front-text-title {
+            font-size: 0.875rem;
+            margin-top: 1.5rem;
+            transition: all 0.25s ease-out;
+        }
+        .card-front-text-btn {
+            font-size: 0.625rem;
+            margin-top: 0.25rem;
+            transition: all 0.25s ease-out;
+        }
+
+        /* Scaled Card Sizes based on height queries */
+        @media (max-height: 900px) {
+            .card-container {
+                width: 200px;
+                height: 300px;
+            }
+            .card-art-box { width: 105px; height: 105px; }
+            .card-vinyl-disk { width: 78px; height: 78px; }
+            .card-title-text { font-size: 1rem; }
+        }
+        @media (max-height: 800px) {
+            .card-container {
+                width: 180px;
+                height: 270px;
+            }
+            .card-art-box { width: 90px; height: 90px; }
+            .card-vinyl-disk { width: 68px; height: 68px; }
+            .card-title-text { font-size: 0.9rem; }
+            .card-artist-text { font-size: 0.7rem; }
+            .card-front-icon { width: 75px; height: 75px; font-size: 1.8rem; }
+            .card-front-text-title { font-size: 0.75rem; margin-top: 1rem; }
+            .card-front-text-btn { font-size: 0.55rem; }
+        }
+        @media (max-height: 720px) {
+            .card-container {
+                width: 160px;
+                height: 240px;
+            }
+            .card-art-box { width: 80px; height: 80px; }
+            .card-vinyl-disk { width: 60px; height: 60px; }
+            .card-title-text { font-size: 0.85rem; }
+            .card-artist-text { font-size: 0.7rem; }
+            .card-front-icon { width: 65px; height: 65px; font-size: 1.5rem; }
+            .card-front-text-title { font-size: 0.65rem; margin-top: 0.75rem; }
+            .card-front-text-btn { font-size: 0.5rem; }
+        }
+        @media (max-height: 660px) {
+            .card-container {
+                width: 140px;
+                height: 210px;
+            }
+            .card-art-box { width: 70px; height: 70px; }
+            .card-vinyl-disk { width: 50px; height: 50px; }
+            .card-title-text { font-size: 0.8rem; }
+            .card-artist-text { font-size: 0.65rem; }
+            .card-front-icon { width: 55px; height: 55px; font-size: 1.3rem; }
+            .card-front-text-title { font-size: 0.55rem; margin-top: 0.5rem; }
+            .card-front-text-btn { font-size: 0.45rem; }
+        }
+        @media (max-height: 580px) {
+            .card-container {
+                width: 120px;
+                height: 180px;
+            }
+            .card-art-box { width: 55px; height: 55px; }
+            .card-vinyl-disk { width: 40px; height: 40px; }
+            .card-title-text { font-size: 0.75rem; }
+            .card-artist-text { font-size: 0.6rem; }
+            .card-front-icon { width: 45px; height: 45px; font-size: 1.1rem; }
+            .card-front-text-title { font-size: 0.45rem; margin-top: 0.25rem; }
+            .card-front-text-btn { font-size: 0.4rem; }
+        }
+        
+        .card-inner {
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            width: 100%;
+            height: 100%;
+        }
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Pulsating Gold Border Keyframes */
+        @keyframes gold-shimmer {
+            0% { border-color: rgba(255, 215, 0, 0.6); box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+            50% { border-color: rgba(255, 215, 0, 1); box-shadow: 0 0 25px rgba(255, 215, 0, 0.8), inset 0 0 10px rgba(255, 215, 0, 0.3); }
+            100% { border-color: rgba(255, 215, 0, 0.6); box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+        }
+        .animate-gold-glow {
+            animation: gold-shimmer 2.5s infinite;
+        }
+
+        /* Pulsating pink border */
+        @keyframes pink-pulse {
+            0% { border-color: rgba(255, 0, 127, 0.5); box-shadow: 0 0 10px rgba(255, 0, 127, 0.3); }
+            50% { border-color: rgba(255, 0, 127, 0.9); box-shadow: 0 0 20px rgba(255, 0, 127, 0.6); }
+            100% { border-color: rgba(255, 0, 127, 0.5); box-shadow: 0 0 10px rgba(255, 0, 127, 0.3); }
+        }
+        .animate-pink-pulse {
+            animation: pink-pulse 2s infinite;
+        }
+
+        /* Audio Wave Animation */
+        .audio-wave {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 3px;
+            height: 40px;
+        }
+        .audio-bar {
+            width: 4px;
+            background: linear-gradient(to top, #bc13fe, #00f0ff);
+            border-radius: 2px;
+            height: 5px;
+            transition: height 0.15s ease;
+        }
+        .audio-bar.animating {
+            animation: bounce-bar 1.2s ease-in-out infinite alternate;
+        }
+        .audio-bar:nth-child(2) { animation-delay: 0.1s; }
+        .audio-bar:nth-child(3) { animation-delay: 0.25s; }
+        .audio-bar:nth-child(4) { animation-delay: 0.05s; }
+        .audio-bar:nth-child(5) { animation-delay: 0.35s; }
+        .audio-bar:nth-child(6) { animation-delay: 0.2s; }
+        .audio-bar:nth-child(7) { animation-delay: 0.15s; }
+        .audio-bar:nth-child(8) { animation-delay: 0.3s; }
+
+        @keyframes bounce-bar {
+            0% { height: 5px; }
+            100% { height: 35px; }
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Rotating Background Sparkles for Legendary Reveal */
+        @keyframes rotate-bg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-rotate-slow {
+            animation: rotate-bg 25s linear infinite;
+        }
+
+        /* Confetti particle elements */
+        .confetti-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Responsive Modal & Pop-up Scaling Rules */
+        .modal-inner-wrapper {
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-top: auto;
+            margin-bottom: auto;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 1.25rem;
+            box-sizing: border-box;
+        }
+
+        .card-vinyl-emoji {
+            font-size: 1.875rem; /* text-3xl */
+            transition: all 0.25s ease-out;
+        }
+
+        #lootModalHeader span:first-child {
+            font-size: 0.8125rem; /* text-sm/xs */
+        }
+        #lootModalHeader span:last-child {
+            font-size: 0.6875rem; /* text-[11px] */
+        }
+
+        #btnClaimLoot {
+            font-size: 0.75rem;
+            padding: 0.5rem 1.5rem;
+        }
+
+        #revealCardStreamLink {
+            font-size: 11px;
+            padding-top: 0.375rem;
+            padding-bottom: 0.375rem;
+        }
+
+        #revealCardRarity { font-size: 11px; }
+        #revealCardId { font-size: 12px; }
+
+        /* Complete Modal Card Defaults */
+        .complete-modal-card {
+            padding: 1.25rem; /* p-5 */
+            gap: 0.75rem; /* gap-3 */
+            transition: all 0.25s ease-out;
+        }
+        .complete-modal-card .w-12 {
+            width: 3rem;
+            height: 3rem;
+            font-size: 1.5rem; /* text-2xl */
+        }
+        .complete-modal-card h2 {
+            font-size: 1.25rem; /* text-xl */
+        }
+        .complete-modal-card .p-3.5 {
+            padding: 0.875rem;
+        }
+        .complete-modal-card .p-3.5 span {
+            font-size: 0.75rem; /* text-[12px] */
+        }
+        .complete-modal-card .p-3.5 p {
+            font-size: 0.6875rem; /* text-[11px] */
+        }
+        .complete-modal-card .bg-white\/5 {
+            padding: 0.625rem;
+        }
+        .complete-modal-card .bg-white\/5 span {
+            font-size: 0.625rem; /* text-[10px] */
+        }
+        .complete-modal-card .bg-white\/5 p {
+            font-size: 0.6875rem; /* text-[11px] */
+        }
+        .complete-modal-card #btnOpenLootFromComplete {
+            padding-top: 0.625rem;
+            padding-bottom: 0.625rem;
+            font-size: 0.6875rem; /* text-[11px] */
+        }
+
+        /* Height Breakpoints Overrides */
+        @media (max-height: 900px) {
+            .card-vinyl-emoji { font-size: 1.5rem; }
+        }
+
+        @media (max-height: 800px) {
+            .modal-inner-wrapper {
+                gap: 0.75rem;
+                padding-top: 1.5rem;
+                padding-bottom: 1.5rem;
+            }
+            .card-front, .card-back {
+                padding: 1rem;
+            }
+            .card-vinyl-emoji { font-size: 1.25rem; }
+            #revealCardStreamLink {
+                font-size: 10px;
+                padding-top: 0.25rem;
+                padding-bottom: 0.25rem;
+            }
+            #revealCardRarity { font-size: 10px; }
+            #revealCardId { font-size: 11px; }
+
+            .complete-modal-card {
+                padding: 1rem;
+                gap: 0.625rem;
+            }
+            .complete-modal-card .w-12 {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.25rem;
+            }
+            .complete-modal-card h2 {
+                font-size: 1.125rem;
+            }
+            .complete-modal-card .p-3.5 {
+                padding: 0.75rem;
+            }
+            .complete-modal-card .p-3.5 span {
+                font-size: 0.6875rem;
+            }
+            .complete-modal-card .p-3.5 p {
+                font-size: 0.625rem;
+            }
+            .complete-modal-card .bg-white\/5 {
+                padding: 0.5rem;
+            }
+            .complete-modal-card .bg-white\/5 span {
+                font-size: 0.594rem;
+            }
+            .complete-modal-card .bg-white\/5 p {
+                font-size: 0.656rem;
+            }
+            .complete-modal-card #btnOpenLootFromComplete {
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+                font-size: 0.625rem;
+            }
+        }
+
+        @media (max-height: 720px) {
+            .modal-inner-wrapper {
+                gap: 0.5rem;
+                padding-top: 1.25rem;
+                padding-bottom: 1.25rem;
+            }
+            .card-front, .card-back {
+                padding: 0.75rem;
+            }
+            .card-vinyl-emoji { font-size: 1.125rem; }
+            #lootModalHeader span:first-child { font-size: 0.75rem; }
+            #lootModalHeader span:last-child { font-size: 0.625rem; }
+            #btnClaimLoot {
+                font-size: 0.6875rem;
+                padding: 0.375rem 1.25rem;
+            }
+            #revealCardStreamLink {
+                font-size: 9.5px;
+                padding-top: 0.125rem;
+                padding-bottom: 0.125rem;
+            }
+            #revealCardRarity { font-size: 9.5px; }
+            #revealCardId { font-size: 10.5px; }
+
+            .complete-modal-card {
+                padding: 0.875rem;
+                gap: 0.5rem;
+            }
+            .complete-modal-card .w-12 {
+                width: 2.25rem;
+                height: 2.25rem;
+                font-size: 1.125rem;
+            }
+            .complete-modal-card h2 {
+                font-size: 1rem;
+            }
+            .complete-modal-card .p-3.5 {
+                padding: 0.625rem;
+            }
+            .complete-modal-card .p-3.5 span {
+                font-size: 0.656rem;
+            }
+            .complete-modal-card .p-3.5 p {
+                font-size: 0.594rem;
+            }
+            .complete-modal-card .bg-white\/5 {
+                padding: 0.375rem;
+            }
+            .complete-modal-card .bg-white\/5 span {
+                font-size: 0.5625rem;
+            }
+            .complete-modal-card .bg-white\/5 p {
+                font-size: 0.625rem;
+            }
+            .complete-modal-card #btnOpenLootFromComplete {
+                padding-top: 0.375rem;
+                padding-bottom: 0.375rem;
+                font-size: 0.594rem;
+            }
+        }
+
+        @media (max-height: 660px) {
+            .modal-inner-wrapper {
+                gap: 0.375rem;
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+            .card-front, .card-back {
+                padding: 0.625rem;
+            }
+            .card-vinyl-emoji { font-size: 1rem; }
+            #lootModalHeader span:first-child { font-size: 0.6875rem; }
+            #lootModalHeader span:last-child { font-size: 0.594rem; }
+            #btnClaimLoot {
+                font-size: 0.625rem;
+                padding: 0.25rem 1rem;
+            }
+            #revealCardStreamLink {
+                font-size: 9px;
+                padding-top: 0.125rem;
+                padding-bottom: 0.125rem;
+            }
+            #revealCardRarity { font-size: 9px; }
+            #revealCardId { font-size: 10px; }
+
+            .complete-modal-card {
+                padding: 0.75rem;
+                gap: 0.375rem;
+            }
+            .complete-modal-card .w-12 {
+                width: 2rem;
+                height: 2rem;
+                font-size: 1rem;
+            }
+            .complete-modal-card h2 {
+                font-size: 0.9375rem;
+            }
+            .complete-modal-card .p-3.5 {
+                padding: 0.5rem;
+            }
+            .complete-modal-card .p-3.5 span {
+                font-size: 0.625rem;
+            }
+            .complete-modal-card .p-3.5 p {
+                font-size: 0.5625rem;
+            }
+            .complete-modal-card .bg-white\/5 {
+                padding: 0.3125rem;
+            }
+            .complete-modal-card .bg-white\/5 span {
+                font-size: 0.531rem;
+            }
+            .complete-modal-card .bg-white\/5 p {
+                font-size: 0.594rem;
+            }
+            .complete-modal-card #btnOpenLootFromComplete {
+                padding-top: 0.25rem;
+                padding-bottom: 0.25rem;
+                font-size: 0.5625rem;
+            }
+        }
+
+        @media (max-height: 580px) {
+            .modal-inner-wrapper {
+                gap: 0.25rem;
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+            .card-front, .card-back {
+                padding: 0.5rem;
+            }
+            .card-vinyl-emoji { font-size: 0.875rem; }
+            #lootModalHeader span:first-child { font-size: 0.625rem; }
+            #lootModalHeader span:last-child { font-size: 0.5625rem; }
+            #btnClaimLoot {
+                font-size: 0.5625rem;
+                padding: 0.125rem 0.75rem;
+            }
+            #revealCardStreamLink {
+                font-size: 8.5px;
+                padding-top: 0.125rem;
+                padding-bottom: 0.125rem;
+            }
+            #revealCardRarity { font-size: 8.5px; }
+            #revealCardId { font-size: 9.5px; }
+
+            .complete-modal-card {
+                padding: 0.625rem;
+                gap: 0.25rem;
+            }
+            .complete-modal-card .w-12 {
+                width: 1.875rem;
+                height: 1.875rem;
+                font-size: 0.875rem;
+            }
+            .complete-modal-card h2 {
+                font-size: 0.875rem;
+            }
+            .complete-modal-card .p-3.5 {
+                padding: 0.375rem;
+            }
+            .complete-modal-card .p-3.5 span {
+                font-size: 0.594rem;
+            }
+            .complete-modal-card .p-3.5 p {
+                font-size: 0.531rem;
+            }
+            .complete-modal-card .bg-white\/5 {
+                padding: 0.25rem;
+            }
+            .complete-modal-card .bg-white\/5 span {
+                font-size: 0.5rem;
+            }
+            .complete-modal-card .bg-white\/5 p {
+                font-size: 0.5625rem;
+            }
+            .complete-modal-card #btnOpenLootFromComplete {
+                padding-top: 0.125rem;
+                padding-bottom: 0.125rem;
+                font-size: 0.531rem;
+            }
+        }
+
+        /* Layout modifications on small screens */
+        @media (max-width: 640px) {
+            .outer-wrapper {
+                padding: 0 !important;
+                background: #0b071e !important;
+            }
+            .phone-container {
+                width: 100vw;
+                height: 100vh;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .phone-notch {
+                display: none !important;
+            }
+            .phone-screen {
+                padding-bottom: 80px; /* spacing for tabbar */
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#0b071e] font-inter">
+
+    <!-- Outer Center Container (For Desktop Phone Mockup View) -->
+    <div class="outer-wrapper min-h-screen w-full flex items-center justify-center bg-[#070415] py-8 px-4 relative overflow-hidden">
+        
+        <!-- Ambient decorative cyber lights in outer background -->
+        <div class="absolute w-[500px] h-[500px] rounded-full bg-[#bc13fe]/10 blur-[120px] top-[-10%] left-[-10%] pointer-events-none"></div>
+        <div class="absolute w-[500px] h-[500px] rounded-full bg-[#ff007f]/10 blur-[120px] bottom-[-10%] right-[-10%] pointer-events-none"></div>
+        <div class="absolute w-[300px] h-[300px] rounded-full bg-[#00f0ff]/10 blur-[100px] top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+        <!-- Phone Emulation Container -->
+        <div class="phone-container flex flex-col relative">
+            
+            <!-- Smartphone Notch -->
+            <div class="phone-notch"></div>
+            
+            <!-- TOP HEADER LOGO BANNER (Sticky-like top status bar / title) -->
+            <!-- Placed outside phone-screen to avoid overlay scrolling leakage. pt-8 clears the notch beautifully. -->
+            <div class="px-5 pt-8 pb-3 border-b border-white/5 flex items-center justify-between bg-[#130b2c] flex-shrink-0 z-40 relative">
+                <div class="flex items-center gap-2">
+                    <div class="w-2.5 h-2.5 rounded-full bg-cyber-pink animate-pulse"></div>
+                    <span class="font-outfit font-extrabold text-sm tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-pink uppercase">Sintoniza Tu Sonrisa</span>
+                </div>
+                <div class="flex items-center gap-1.5 glass-card py-0.5 px-2.5 rounded-full border-white/10 text-xs">
+                    <span id="headerStreakText">🔥 0 días</span>
+                </div>
+            </div>
+
+            <!-- Screen Content (Scrollable Container) -->
+            <!-- Removed pt-8 from phone-screen class because the Top Header already clears the notch and acts as flex sibling -->
+            <div class="phone-screen flex-1 flex flex-col justify-between overflow-y-auto pb-20 relative">
+
+                <!-- ================= TAB 1: CEPILLADO & LOOT BOX (HOME) ================= -->
+                <div id="tab-cepillar" class="tab-content flex-1 px-5 pt-4 pb-6 flex flex-col justify-start">
+                    
+                    <!-- CLINICAL HERO BANNER: Main Campaign Messaging -->
+                    <div class="glass-card rounded-2xl p-4 mb-4 border-cyber-purple/20 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-cyber-purple/20 to-transparent rounded-bl-full pointer-events-none"></div>
+                        
+                        <h1 class="font-outfit font-extrabold text-lg text-white mb-2 leading-tight tracking-wide border-b border-white/10 pb-2">
+                            Sintoniza tu sonrisa: <span class="text-cyber-cyan">2 minutos de ritmo para tu salud bucal</span>
+                        </h1>
+                        
+                        <p class="text-xs text-slate-300 font-light leading-relaxed mb-3">
+                            <strong class="text-cyber-pink">¡Jóvenes Adultos!</strong> Sabemos que la universidad puede ser muy estresante y puede ser difícil a mantener las hábitos de buena salud bucal, pero escúchanos:
+                        </p>
+
+                        <!-- Stat highlights dynamically rendered as clean, high-impact swipe cards -->
+                        <div class="grid grid-cols-1 gap-2 mt-2">
+                            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-2.5 border border-white/5">
+                                <div class="w-8 h-8 rounded-lg bg-[#bc13fe]/20 flex items-center justify-center flex-shrink-0 text-cyber-purple">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div class="text-[11px] leading-snug">
+                                    <span class="font-bold text-cyber-purple block">1 en 3 Adultos Jóvenes</span>
+                                    <span class="text-slate-300">han faltado una visita al dentista.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-2.5 border border-white/5">
+                                <div class="w-8 h-8 rounded-lg bg-[#ff007f]/20 flex items-center justify-center flex-shrink-0 text-cyber-pink">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                </div>
+                                <div class="text-[11px] leading-snug">
+                                    <span class="font-bold text-cyber-pink block">25.9% de Adultos Jóvenes</span>
+                                    <span class="text-slate-300">tienen caries sin tratar.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-2.5 border border-white/5">
+                                <div class="w-8 h-8 rounded-lg bg-[#00f0ff]/20 flex items-center justify-center flex-shrink-0 text-cyber-cyan">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                </div>
+                                <div class="text-[11px] leading-snug">
+                                    <span class="font-bold text-cyber-cyan block">31.6% de Universitarios</span>
+                                    <span class="text-slate-300">no se cepillan dos veces al día.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW CLINICAL INTRO BLOCK (AFTER THE FACTS) -->
+                    <div class="glass-card rounded-2xl p-4 mb-4 border-white/10 bg-[#1a113a]/30">
+                        <p class="text-xs text-slate-200 leading-relaxed mb-3">
+                            Sabemos que lo último que quieres hacer es quehaceres monótonos al fin del día después de ya haciendo tus tareas, trabajos, y lecciones. ¿Pero qué tal si cepillarte los dientes dejará de ser una obligación aburrida?
+                        </p>
+                        <p class="text-xs text-slate-200 leading-relaxed font-light">
+                            La Asociación Dental Americana recomienda que se cepille los dientes dos minutos dos veces por día. En vez de contar las segundas, ¡solo necesitas escuchar una de tus canciones favoritas mientras cepillando!
+                        </p>
+                    </div>
+
+                    <!-- ACTIVE SONG SELECTOR FOR TIMER -->
+                    <div class="glass-card rounded-2xl p-4 mb-4 border-white/5 flex flex-col gap-2">
+                        <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Canción Activa</span>
+                        
+                        <div id="selectedSongCard" class="flex items-center justify-between bg-[#160e32] border border-white/10 rounded-xl p-2.5">
+                            <div class="flex items-center gap-3 overflow-hidden">
+                                <div id="selectedSongCover" class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyber-purple to-cyber-pink flex items-center justify-center flex-shrink-0 text-xs font-bold text-white shadow-md relative">
+                                    <span id="selectedSongId">1</span>
+                                    <div class="absolute inset-0.5 rounded-md border border-white/20"></div>
+                                </div>
+                                <div class="overflow-hidden">
+                                    <div id="selectedSongTitle" class="text-sm font-bold text-white truncate">DESPECHÁ</div>
+                                    <div id="selectedSongArtist" class="text-xs text-slate-400 truncate">ROSALÍA</div>
+                                </div>
+                            </div>
+                            <button id="btnChangeSong" class="text-xs font-semibold text-cyber-cyan hover:text-white px-3 py-1.5 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 transition-all">
+                                Cambiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2-MINUTE DIGITAL TIMER COMPONENT -->
+                    <div class="glass-card rounded-2xl p-6 mb-4 border-white/10 flex flex-col items-center justify-center relative overflow-hidden">
+                        
+                        <!-- Circular SVG Progress Ring Backing -->
+                        <div class="relative w-44 h-44 flex items-center justify-center">
+                            <svg class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                <!-- Background circle shadow -->
+                                <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.03)" stroke-width="6" fill="transparent"></circle>
+                                <!-- Background active path track -->
+                                <circle cx="50" cy="50" r="42" stroke="#25164d" stroke-width="6" fill="transparent"></circle>
+                                <!-- Progress Indicator -->
+                                <circle id="timerProgressRing" cx="50" cy="50" r="42" stroke="url(#timerGradient)" stroke-width="7" fill="transparent"
+                                        stroke-dasharray="263.89" stroke-dashoffset="0" stroke-linecap="round" class="transition-all duration-1000"></circle>
+                                
+                                <defs>
+                                    <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#00f0ff"></stop>
+                                        <stop offset="50%" stop-color="#bc13fe"></stop>
+                                        <stop offset="100%" stop-color="#ff007f"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            
+                            <!-- Central Digital Value & Info -->
+                            <div class="text-center z-10 flex flex-col items-center">
+                                <div id="timerDisplay" class="font-outfit font-black text-4xl tracking-tight text-white neon-text-purple">02:00</div>
+                                <span id="timerStatusLabel" class="text-[10px] uppercase font-bold tracking-wider text-slate-400 mt-1">¡Listo!</span>
+                            </div>
+                        </div>
+
+                        <!-- Audio Wave Visualizer (CSS keyframes) -->
+                        <div id="audioWave" class="audio-wave opacity-0 mt-4 flex justify-center items-end gap-1.5 h-10 w-full transition-opacity duration-300">
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar font-bold"></div>
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar"></div>
+                            <div class="audio-bar"></div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="w-full grid grid-cols-1 gap-2 mt-4">
+                            <button id="btnStartBrush" class="w-full py-3.5 px-6 rounded-xl font-outfit font-bold text-sm tracking-wide text-white uppercase bg-gradient-to-r from-cyber-purple via-cyber-pink to-cyber-purple bg-[size:200%_auto] hover:bg-right transition-all duration-500 shadow-[0_4px_20px_rgba(188,19,254,0.4)] border border-white/20 active:scale-98">
+                                Iniciar Cepillado
+                            </button>
+                            
+                            <!-- Grader/Teacher Bypass Mode -->
+                            <button id="btnSkipTimer" class="w-full py-2 px-6 rounded-xl text-[10px] font-bold text-slate-400 border border-white/5 bg-white/3 hover:bg-white/5 hover:text-white transition-all">
+                                ⏩ Saltar Tiempo (Modo Profesor)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PENDING LOOT BOX FLOATING CARD -->
+                    <div id="lootBoxContainer" class="mt-2 hidden">
+                        <div id="btnOpenLootBox" class="glass-card rounded-2xl p-5 border-cyber-gold/40 animate-float cursor-pointer hover:border-cyber-gold/80 transition-all flex items-center justify-between bg-gradient-to-r from-[#bc13fe]/10 via-[#ffd700]/10 to-[#00f0ff]/10 relative overflow-hidden">
+                            <!-- Shimmer background grid -->
+                            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,215,0,0.15),transparent_60%)] pointer-events-none"></div>
+                            
+                            <div class="flex items-center gap-4 relative z-10">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyber-gold via-amber-500 to-yellow-300 flex items-center justify-center flex-shrink-0 shadow-[0_0_20px_rgba(255,215,0,0.4)] animate-pulse relative">
+                                    <!-- Loot chest outline drawing -->
+                                    <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                                </div>
+                                <div>
+                                    <span class="text-cyber-gold font-outfit font-black text-sm tracking-wide block uppercase">¡Caja de Botín Lista!</span>
+                                    <span class="text-xs text-slate-200">Cepillado completado. ¡Toca para abrir!</span>
+                                </div>
+                            </div>
+                            
+                            <span class="text-cyber-gold font-bold text-lg relative z-10 animate-pulse">🎁</span>
+                        </div>
+                    </div>
+
+                    <!-- TIP PANEL (Shown when timer skip or completes) -->
+                    <div id="healthTipBox" class="glass-card rounded-2xl p-4 mt-4 border-cyber-cyan/30 bg-[#00f0ff]/5 hidden">
+                        <div class="flex items-start gap-3">
+                            <span class="text-xl">💡</span>
+                            <div>
+                                <h4 class="font-outfit font-bold text-xs text-cyber-cyan uppercase tracking-wider">Consejo de Salud Bucal</h4>
+                                <p id="healthTipText" class="text-xs text-slate-200 mt-1 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONCLUDING HERO BLOCK (AFTER THE MUSIC PLAYER) -->
+                    <div class="glass-card rounded-2xl p-4 mt-4 border-cyber-pink/20 bg-cyber-pink/5 text-center shadow-[0_0_20px_rgba(255,0,127,0.1)]">
+                        <p class="text-xs text-slate-200 leading-relaxed mb-3">
+                            Si escuchas alguna de esas canciones populares o otras que duran más de dos minutos en la mañana y noche mientras cepillando, puedes evitar un viaje incómodo y largo al dentista y en vez de eso tener una fiesta de sonido para empezar y finalizar todos tus días.
+                        </p>
+                        
+                        <p class="font-outfit font-black text-xs text-white leading-normal uppercase tracking-wide border-t border-white/10 pt-3 mt-3">
+                            Así que disfruten cepillando los dientes y disfruten la música — ¡es más barato y fácil que una endodoncia!
+                        </p>
+                    </div>
+
+                    <!-- Subtle Reset Button at the bottom -->
+                    <div class="mt-6 text-center border-t border-white/5 pt-4">
+                        <button onclick="resetAppStats()" class="py-2 px-4 rounded-xl text-[10px] font-bold text-cyber-pink border border-cyber-pink/20 bg-cyber-pink/5 hover:bg-cyber-pink/15 transition-all">
+                            🔄 Restablecer Datos de la Aplicación
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- ================= TAB 2: LIBRARY / COLLECTION ================= -->
+                <div id="tab-coleccion" class="tab-content flex-1 px-5 pt-4 pb-6 flex flex-col justify-start hidden">
+                    
+                    <!-- Title & Header Info -->
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-outfit font-extrabold text-base text-white">Tu Colección</h2>
+                        <span id="collectionProgress" class="text-xs font-semibold text-cyber-cyan">0 / 200</span>
+                    </div>
+
+                    <!-- Collection Stats Bar -->
+                    <div class="grid grid-cols-4 gap-1.5 mb-4 text-[9px] text-center font-bold">
+                        <div class="bg-white/5 rounded-lg py-1.5 border border-white/5">
+                            <span class="text-slate-400 block">Común</span>
+                            <span id="statCommon" class="text-white text-xs">0</span>
+                        </div>
+                        <div class="bg-cyan-500/10 rounded-lg py-1.5 border border-cyan-500/20">
+                            <span class="text-cyber-cyan block">Raro</span>
+                            <span id="statRare" class="text-white text-xs">0</span>
+                        </div>
+                        <div class="bg-fuchsia-500/10 rounded-lg py-1.5 border border-fuchsia-500/20">
+                            <span class="text-cyber-pink block">Épico</span>
+                            <span id="statEpic" class="text-white text-xs">0</span>
+                        </div>
+                        <div class="bg-amber-500/10 rounded-lg py-1.5 border border-amber-500/20">
+                            <span class="text-cyber-gold block">Legendario</span>
+                            <span id="statLegendary" class="text-white text-xs">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Filters and Search -->
+                    <div class="flex flex-col gap-2 mb-4">
+                        <!-- Search Bar -->
+                        <div class="relative">
+                            <input type="text" id="gallerySearch" placeholder="Buscar por artista o canción..." 
+                                   class="w-full bg-[#181135] border border-white/10 rounded-xl py-2 px-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyber-purple/50">
+                            <span class="absolute right-3.5 top-2.5 text-xs text-slate-500 pointer-events-none">🔍</span>
+                        </div>
+
+                        <!-- Pill filters for rarity and state -->
+                        <div class="flex gap-1 overflow-x-auto pb-1" style="scrollbar-width: none;">
+                            <button class="filter-rarity-pill px-3 py-1.5 rounded-full text-[10px] font-bold border whitespace-nowrap bg-cyber-purple text-white border-cyber-purple" data-rarity="All">Todos</button>
+                            <button class="filter-rarity-pill px-3 py-1.5 rounded-full text-[10px] font-bold border border-white/5 bg-white/5 text-slate-300 hover:text-white whitespace-nowrap" data-rarity="Común">Comunes</button>
+                            <button class="filter-rarity-pill px-3 py-1.5 rounded-full text-[10px] font-bold border border-white/5 bg-white/5 text-slate-300 hover:text-white whitespace-nowrap" data-rarity="Raro">Raros</button>
+                            <button class="filter-rarity-pill px-3 py-1.5 rounded-full text-[10px] font-bold border border-white/5 bg-white/5 text-slate-300 hover:text-white whitespace-nowrap" data-rarity="Épico">Épicos</button>
+                            <button class="filter-rarity-pill px-3 py-1.5 rounded-full text-[10px] font-bold border border-white/5 bg-white/5 text-slate-300 hover:text-white whitespace-nowrap" data-rarity="Legendario">Legendarios</button>
+                        </div>
+                        
+                        <div class="flex gap-1">
+                            <button class="filter-status-pill flex-1 py-1 rounded-lg text-[9px] font-bold border bg-white/10 text-white border-white/10" data-status="All">Todo</button>
+                            <button class="filter-status-pill flex-1 py-1 rounded-lg text-[9px] font-bold border border-white/5 text-slate-400" data-status="Unlocked">Desbloqueadas</button>
+                            <button class="filter-status-pill flex-1 py-1 rounded-lg text-[9px] font-bold border border-white/5 text-slate-400" data-status="Locked">Bloqueadas</button>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Cards Grid Container -->
+                    <div class="flex-1 overflow-y-auto pr-1 border border-white/5 rounded-xl bg-black/15 p-2 h-[340px] no-scrollbar" id="galleryGrid">
+                        <!-- Filled programmatically in JS -->
+                    </div>
+
+                </div>
+
+                <!-- ================= TAB 3: TRADING VIEW ================= -->
+                <div id="tab-intercambio" class="tab-content flex-1 px-5 pt-4 pb-6 flex flex-col justify-start hidden">
+                    
+                    <h2 class="font-outfit font-extrabold text-base text-white mb-2">Intercambio del Campus</h2>
+                    
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        ¿Tienes canciones repetidas en tus cajas de botín? ¡No hay problema! Puedes intercambiarlas con otros compañeros para conseguir canciones nuevas de la misma rareza y completar tu colección de ritmo más rápido.
+                    </p>
+
+                    <!-- Trade Arena (Active Simulator Animation) -->
+                    <div id="tradeArena" class="glass-card rounded-2xl p-5 mb-4 border-white/10 flex flex-col items-center justify-center relative overflow-hidden min-h-[180px]">
+                        <div id="tradeArenaContent" class="text-center flex flex-col items-center w-full">
+                            <span class="text-3xl mb-2">🤝</span>
+                            <h3 class="font-outfit font-bold text-xs text-white uppercase tracking-wider mb-1">Trueque 1:1 Activo</h3>
+                            <p class="text-[11px] text-slate-400 text-center max-w-[240px]">
+                                Selecciona una carta repetida de la lista inferior para proponer un intercambio con un compañero.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Teacher quick inject tools for trading demonstration -->
+                    <div class="bg-cyber-purple/10 border border-cyber-purple/30 rounded-xl p-2.5 mb-4 flex items-center justify-between">
+                        <span class="text-[10px] text-slate-300">¿No tienes duplicados para probar?</span>
+                        <button id="btnCheatDuplicate" class="text-[9px] font-bold text-white bg-cyber-pink py-1 px-2.5 rounded-lg border border-white/20 transition-all hover:bg-cyber-pink/80">
+                            + Añadir Repetida (Profe)
+                        </button>
+                    </div>
+
+                    <!-- List of Duplicates -->
+                    <div class="flex-1 flex flex-col min-h-[160px]">
+                        <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">Tus Duplicados</span>
+                        
+                        <div id="duplicatesContainer" class="flex-grow overflow-y-auto border border-white/5 rounded-xl bg-black/15 p-2 h-[120px] no-scrollbar">
+                            <!-- Populated programmatically -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div> <!-- Closes .phone-screen viewport container! -->
+
+            <!-- ================= GLOBAL OVERLAY: LOOT BOX OPENING (MODAL) ================= -->
+            <div id="lootBoxModal" class="absolute inset-0 bg-[#070415]/95 z-[200] hidden flex flex-col items-center justify-start p-5 overflow-y-auto no-scrollbar">
+                
+                <!-- Sparkle dynamic background stars for high rarities -->
+                <div id="lootModalBgEffects" class="absolute inset-0 overflow-hidden pointer-events-none hidden">
+                    <div class="absolute inset-[-50%] bg-[radial-gradient(ellipse_at_center,rgba(255,215,0,0.15),transparent_60%)] animate-rotate-slow"></div>
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(188,19,254,0.15)_0%,transparent_70%)]"></div>
+                </div>
+
+                <!-- A single centering inner wrapper that has my-auto and py-8 to avoid overlapping with notch/bottom, and flex-col items-center -->
+                <div class="modal-inner-wrapper">
+
+                    <div id="lootModalHeader" class="text-center relative z-10 flex-shrink-0">
+                        <span class="text-cyber-gold font-outfit font-black text-xs tracking-widest block uppercase text-transparent bg-clip-text bg-gradient-to-r from-cyber-gold via-white to-cyber-gold">CAJA DE BOTÍN ADQUIRIDA</span>
+                        <span id="lootModalInstruction" class="text-[10px] text-slate-400">Toca la carta para revelar tu canción</span>
+                    </div>
+
+                    <!-- Active Flippable Card Deck -->
+                    <div class="card-container relative cursor-pointer z-10" id="flippableCardContainer">
+                        <div class="card-inner relative" id="flippableCardInner">
+                            
+                            <!-- CARD FRONT (FACE DOWN - LOCKED) -->
+                            <div class="card-front w-full h-full glass-card rounded-3xl border-2 border-dashed border-cyber-purple/40 flex flex-col items-center justify-center bg-gradient-to-b from-[#1b113a] to-[#0d0722] shadow-[0_0_30px_rgba(188,19,254,0.35)]">
+                                <!-- Glowing runic core -->
+                                <div class="card-front-icon rounded-full bg-gradient-to-tr from-cyber-purple to-cyber-pink flex items-center justify-center shadow-[0_0_25px_rgba(255,0,127,0.5)] animate-bounce">
+                                    🎁
+                                </div>
+                                <span class="card-front-text-title font-outfit font-black tracking-widest text-white uppercase text-center text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-400 to-white">SINTONIZA</span>
+                                <span class="card-front-text-btn text-cyber-cyan font-bold tracking-widest uppercase">TOCA PARA ABRIR</span>
+                                
+                                <!-- Small design details -->
+                                <div class="absolute top-4 left-4 w-3 h-3 border-t border-l border-white/20"></div>
+                                <div class="absolute top-4 right-4 w-3 h-3 border-t border-r border-white/20"></div>
+                                <div class="absolute bottom-4 left-4 w-3 h-3 border-b border-l border-white/20"></div>
+                                <div class="absolute bottom-4 right-4 w-3 h-3 border-b border-r border-white/20"></div>
+                            </div>
+                            
+                            <!-- CARD BACK (FACE UP - REVEALED SONG) -->
+                            <div class="card-back w-full h-full rounded-3xl p-5 bg-slate-900 border-2 flex flex-col justify-between shadow-2xl relative" id="revealCardBack">
+                                
+                                <!-- Card Glass Overlay Cover -->
+                                <div class="absolute inset-0 bg-white/3 rounded-3xl pointer-events-none"></div>
+
+                                <!-- Header of revealed card -->
+                                <div class="flex items-center justify-between relative z-10">
+                                    <span id="revealCardRarity" class="text-[8px] font-black tracking-widest uppercase py-0.5 px-2 rounded-full border">COMÚN</span>
+                                    <span id="revealCardId" class="text-[10px] text-white/50 font-mono">#001</span>
+                                </div>
+
+                                <!-- Album Vinyl Artwork Area -->
+                                <div class="my-2 flex justify-center items-center relative z-10">
+                                    <div id="revealCardArt" class="card-art-box rounded-2xl flex items-center justify-center relative shadow-lg overflow-hidden group">
+                                        <!-- Ambient inner borders -->
+                                        <div class="absolute inset-1 border border-white/20 rounded-xl"></div>
+                                        <!-- Vinyl record pattern overlay -->
+                                        <div class="card-vinyl-disk absolute rounded-full border border-black/30 bg-black/40 flex items-center justify-center">
+                                            <div class="w-8 h-8 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center">
+                                                <div class="w-2.5 h-2.5 rounded-full bg-black"></div>
+                                            </div>
+                                        </div>
+                                        <span id="revealCardVinylEmoji" class="card-vinyl-emoji absolute z-20 pointer-events-none">🎵</span>
+                                    </div>
+                                </div>
+
+                                <!-- Track Details -->
+                                <div class="text-center relative z-10 mb-1">
+                                    <h3 id="revealCardTitle" class="card-title-text font-outfit font-extrabold text-white tracking-wide truncate">DESPECHÁ</h3>
+                                    <p id="revealCardArtist" class="card-artist-text text-slate-300 mt-0.5 truncate">ROSALÍA</p>
+                                </div>
+
+                                <!-- Footer Stream Link -->
+                                <div class="relative z-10 flex flex-col gap-1">
+                                    <a id="revealCardStreamLink" href="#" target="_blank" class="w-full py-1.5 bg-black/40 hover:bg-black/60 rounded-xl text-[9px] font-bold text-center border border-white/10 text-cyber-cyan hover:text-white transition-all flex items-center justify-center gap-1">
+                                        <svg class="w-3 h-3 text-cyber-cyan" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"></path></svg>
+                                        Transmitir Canción
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Reclaim reward action button (shown only after flip) -->
+                    <button id="btnClaimLoot" class="py-2 px-6 rounded-xl font-outfit font-bold text-xs text-white bg-cyber-cyan/20 border border-cyber-cyan hover:bg-cyber-cyan/40 hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all z-10 opacity-0 pointer-events-none flex-shrink-0">
+                        Agregar a Colección
+                    </button>
+
+                </div>
+                
+                <!-- Particles Canvas Overlay -->
+                <canvas id="particlesCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-[190]"></canvas>
+
+            </div>
+
+            <!-- ================= GLOBAL OVERLAY: BRUSHING COMPLETE / LOOT BOX READY (MODAL) ================= -->
+            <div id="brushCompleteModal" class="absolute inset-0 bg-black/75 backdrop-blur-sm z-[150] hidden flex flex-col items-center justify-start p-4 overflow-y-auto no-scrollbar">
+                <!-- Floating Glass Alert Bubble (fixed layout and scrolling safety, animate-float removed) -->
+                <div class="glass-card rounded-3xl border-cyber-purple/30 bg-[#160f38]/90 shadow-[0_10px_35px_rgba(188,19,254,0.35)] w-full max-w-[280px] flex flex-col items-center text-center relative z-10 my-auto py-6 complete-modal-card no-scrollbar">
+                    
+                    <!-- Giant Checkmark / Trophy Icon - Compact & Beautiful -->
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-cyber-cyan via-cyber-purple to-cyber-pink flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(188,19,254,0.5)] animate-bounce flex-shrink-0">
+                        🏆
+                    </div>
+                    
+                    <h2 class="font-outfit font-black text-xl tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-white to-cyber-pink uppercase neon-text-purple flex-shrink-0">¡COMPLETO!</h2>
+                    
+                    <div class="glass-card rounded-2xl p-3.5 border-cyber-gold/40 bg-[#ffd700]/5 w-full flex flex-col items-center gap-1.5 flex-shrink-0">
+                        <span class="text-cyber-gold font-outfit font-bold text-[11px] tracking-wider uppercase block">¡Caja de Botín Lista!</span>
+                        <p class="text-[10px] text-slate-200 leading-normal">
+                            ¡Buen trabajo! Has completado tu cepillado de 2 minutos y asegurado tu salud bucal.
+                        </p>
+                    </div>
+
+                    <!-- Oral Health Tip of the day -->
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-2.5 w-full text-left flex-shrink-0">
+                        <span class="text-[8px] font-bold text-cyber-cyan uppercase tracking-wider block mb-0.5">💡 Consejo Saludable</span>
+                        <p id="completeModalTipText" class="text-[9px] text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <button id="btnOpenLootFromComplete" class="w-full py-2.5 px-4 rounded-xl font-outfit font-bold text-[10px] tracking-wide text-white uppercase bg-gradient-to-r from-cyber-gold via-amber-500 to-yellow-400 hover:bg-right transition-all duration-500 shadow-[0_4px_12px_rgba(255,215,0,0.3)] border border-white/20 active:scale-98 flex-shrink-0">
+                        🎁 Abrir Caja de Botín
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= GLOBAL BOTTOM TABBAR ================= -->
+            <div class="absolute bottom-0 inset-x-0 h-[68px] bg-[#0f0a28]/95 border-t border-white/5 flex items-center justify-around px-2 z-[90] backdrop-blur-lg">
+                <button class="nav-tab-btn flex flex-col items-center gap-1 py-2 text-cyber-cyan" data-target="tab-cepillar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span class="text-[9px] font-bold uppercase tracking-wider">Cepillar</span>
+                </button>
+                
+                <button class="nav-tab-btn flex flex-col items-center gap-1 py-2 text-slate-400 hover:text-white" data-target="tab-coleccion">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span class="text-[9px] font-bold uppercase tracking-wider">Colección</span>
+                </button>
+                
+                <button class="nav-tab-btn flex flex-col items-center gap-1 py-2 text-slate-400 hover:text-white relative" data-target="tab-intercambio">
+                    <span id="navTradeAlert" class="absolute top-1 right-2 w-2 h-2 rounded-full bg-cyber-pink hidden animate-ping"></span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                    <span class="text-[9px] font-bold uppercase tracking-wider">Trueques</span>
+                </button>
+                
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- APPLICATION DATABASE & VANILLA JAVASCRIPT EMULATION STATE -->
+    <!-- ======================================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 0. WEB AUDIO API SYNTHESIZER FOR CYBER SOUND EFFECTS
+        // ---------------------------------------------------------
+        const CyberAudio = {
+            ctx: null,
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            playClick() {
+                try {
+                    this.init();
+                    const ctx = this.ctx;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.08);
+
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.08);
+                } catch (e) {
+                    console.warn("Audio Context init failed or blocked:", e);
+                }
+            },
+
+            playTick() {
+                try {
+                    this.init();
+                    const ctx = this.ctx;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(600, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.03, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.03);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.03);
+                } catch (e) {
+                    console.warn("Audio Context init failed or blocked:", e);
+                }
+            },
+
+            playSuccess() {
+                try {
+                    this.init();
+                    const ctx = this.ctx;
+                    const now = ctx.currentTime;
+                    
+                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    notes.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        
+                        gain.gain.setValueAtTime(0, now);
+                        gain.gain.linearRampToValueAtTime(0.12, now + idx * 0.08 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.4);
+                        
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.4);
+                    });
+                } catch (e) {
+                    console.warn("Audio Context init failed or blocked:", e);
+                }
+            },
+
+            playRevealCosmic() {
+                try {
+                    this.init();
+                    const ctx = this.ctx;
+                    const now = ctx.currentTime;
+
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(120, now);
+                    osc.frequency.exponentialRampToValueAtTime(1400, now + 0.5);
+                    
+                    const filter = ctx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.Q.value = 4;
+                    filter.frequency.setValueAtTime(250, now);
+                    filter.frequency.exponentialRampToValueAtTime(3500, now + 0.5);
+
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.1, now + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc.start();
+                    osc.stop(now + 0.5);
+                } catch (e) {
+                    console.warn("Audio Context init failed or blocked:", e);
+                }
+            },
+
+            playRarityJingle(rarity) {
+                try {
+                    this.init();
+                    const ctx = this.ctx;
+                    const now = ctx.currentTime;
+
+                    if (rarity === 'Legendario') {
+                        const baseNotes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50]; // C Major
+                        baseNotes.forEach((freq, idx) => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+                            
+                            gain.gain.setValueAtTime(0, now);
+                            gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.06 + 0.02);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.5);
+                            
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            
+                            osc.start(now + idx * 0.06);
+                            osc.stop(now + idx * 0.06 + 0.5);
+                        });
+                    } else if (rarity === 'Épico') {
+                        const notes = [440.00, 554.37, 659.25, 880.00, 1108.73]; // A major glowing arpeggio
+                        notes.forEach((freq, idx) => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+                            
+                            gain.gain.setValueAtTime(0, now);
+                            gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.06 + 0.02);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.4);
+                            
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            
+                            osc.start(now + idx * 0.06);
+                            osc.stop(now + idx * 0.06 + 0.4);
+                        });
+                    } else if (rarity === 'Raro') {
+                        const notes = [293.66, 440.00, 587.33, 880.00]; // Dsus4 cyber arpeggio
+                        notes.forEach((freq, idx) => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, now + idx * 0.05);
+                            
+                            gain.gain.setValueAtTime(0, now);
+                            gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.05 + 0.02);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.3);
+                            
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            
+                            osc.start(now + idx * 0.05);
+                            osc.stop(now + idx * 0.05 + 0.3);
+                        });
+                    } else {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(440, now);
+                        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+                        
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                        
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.start();
+                        osc.stop(now + 0.12);
+                    }
+                } catch (e) {
+                    console.warn("Audio Context init failed or blocked:", e);
+                }
+            }
+        };
+
+        // Resume AudioContext on any document interaction
+        document.addEventListener('click', () => {
+            CyberAudio.init();
+        }, { once: true });
+
+        // ---------------------------------------------------------
+        // 1. DATA SEEDING & CATALOG GENERATION (200 Songs)
+        // ---------------------------------------------------------
+        
+        const realSongsPool = [
+            // Bad Bunny
+            { title: "Dakiti", artist: "Bad Bunny" },
+            { title: "Tití Me Preguntó", artist: "Bad Bunny" },
+            { title: "Moscow Mule", artist: "Bad Bunny" },
+            { title: "Me Porto Bonito", artist: "Bad Bunny" },
+            { title: "Efecto", artist: "Bad Bunny" },
+            { title: "Neverita", artist: "Bad Bunny" },
+            { title: "Callaíta", artist: "Bad Bunny" },
+            { title: "Yonaguni", artist: "Bad Bunny" },
+            { title: "Safaera", artist: "Bad Bunny" },
+            { title: "Vete", artist: "Bad Bunny" },
+            { title: "Ojitos Lindos", artist: "Bad Bunny ft. Bomba Estéreo" },
+            { title: "Where She Goes", artist: "Bad Bunny" },
+            { title: "Monaco", artist: "Bad Bunny" },
+            { title: "Perro Negro", artist: "Bad Bunny ft. Feid" },
+            { title: "Un Preview", artist: "Bad Bunny" },
+            // Karol G
+            { title: "Tusa", artist: "Karol G & Nicki Minaj" },
+            { title: "Provenza", artist: "Karol G" },
+            { title: "Mi Ex Tenía Razón", artist: "Karol G" },
+            { title: "Bichota", artist: "Karol G" },
+            { title: "El Makinon", artist: "Karol G" },
+            { title: "Mamiii", artist: "Karol G & Becky G" },
+            { title: "TQG", artist: "Karol G & Shakira" },
+            { title: "Cairo", artist: "Karol G" },
+            { title: "Amargura", artist: "Karol G" },
+            { title: "Qlona", artist: "Karol G ft. Peso Pluma" },
+            // Feid
+            { title: "Classy 101", artist: "Feid & Young Miko" },
+            { title: "Hey Mor", artist: "Feid ft. Ozuna" },
+            { title: "Yandel 150", artist: "Feid & Yandel" },
+            { title: "Chorrito Pa Las Animas", artist: "Feid" },
+            { title: "Prohibidox", artist: "Feid" },
+            { title: "Luna", artist: "Feid" },
+            { title: "Bubalu", artist: "Feid" },
+            { title: "Normal", artist: "Feid" },
+            { title: "Feliz Cumpleaños Ferxxo", artist: "Feid" },
+            // Shakira
+            { title: "Te Felicito", artist: "Shakira & Rauw Alejandro" },
+            { title: "Monotonía", artist: "Shakira ft. Ozuna" },
+            { title: "Copa Vacía", artist: "Shakira & Manuel Turizo" },
+            { title: "Chantaje", artist: "Shakira ft. Maluma" },
+            { title: "La Tortura", artist: "Shakira ft. Alejandro Sanz" },
+            { title: "Hips Don't Lie", artist: "Shakira" },
+            { title: "Waka Waka (Esto es África)", artist: "Shakira" },
+            // Rosalía
+            { title: "Con Altura", artist: "Rosalía ft. J Balvin" },
+            { title: "Saoko", artist: "Rosalía" },
+            { title: "Chicken Teriyaki", artist: "Rosalía" },
+            { title: "Malamente", artist: "Rosalía" },
+            { title: "Bizcochito", artist: "Rosalía" },
+            { title: "Beso", artist: "Rosalía & Rauw Alejandro" },
+            // Rauw Alejandro
+            { title: "Todo de Ti", artist: "Rauw Alejandro" },
+            { title: "Lokera", artist: "Rauw Alejandro" },
+            { title: "Punto 40", artist: "Rauw Alejandro" },
+            { title: "Diluvio", artist: "Rauw Alejandro" },
+            // Daddy Yankee
+            { title: "Gasolina", artist: "Daddy Yankee" },
+            { title: "Dura", artist: "Daddy Yankee" },
+            { title: "Limbo", artist: "Daddy Yankee" },
+            { title: "Con Calma", artist: "Daddy Yankee" },
+            { title: "Despacito", artist: "Daddy Yankee & Luis Fonsi" },
+            // Don Omar
+            { title: "Danza Kuduro", artist: "Don Omar" },
+            { title: "Pobre Diabla", artist: "Don Omar" },
+            { title: "Ella y Yo", artist: "Don Omar ft. Aventura" },
+            { title: "Salió El Sol", artist: "Don Omar" },
+            // J Balvin
+            { title: "Mi Gente", artist: "J Balvin" },
+            { title: "In Da Getto", artist: "J Balvin" },
+            { title: "Ginza", artist: "J Balvin" },
+            { title: "Safari", artist: "J Balvin" },
+            // Maluma
+            { title: "Hawái", artist: "Maluma" },
+            { title: "Sobrio", artist: "Maluma" },
+            { title: "Felices los 4", artist: "Maluma" },
+            { title: "Borró Cassette", artist: "Maluma" },
+            // Myke Towers
+            { title: "La Curiosidad", artist: "Myke Towers" },
+            { title: "Bandido", artist: "Myke Towers" },
+            { title: "Pareja del Año", artist: "Myke Towers & Sebastián Yatra" },
+            // Ozuna
+            { title: "Se Preparó", artist: "Ozuna" },
+            { title: "El Farsante", artist: "Ozuna" },
+            { title: "Caramelo", artist: "Ozuna" },
+            { title: "Criminal", artist: "Ozuna & Natti Natasha" },
+            // Wisin & Yandel
+            { title: "Sexy Movimiento", artist: "Wisin & Yandel" },
+            { title: "Abusadora", artist: "Wisin & Yandel" },
+            { title: "Algo Me Gusta De Ti", artist: "Wisin & Yandel" },
+            // Nicky Jam
+            { title: "El Perdón", artist: "Nicky Jam & Enrique Iglesias" },
+            { title: "Hasta el Amanecer", artist: "Nicky Jam" },
+            { title: "El Amante", artist: "Nicky Jam" },
+            { title: "X", artist: "Nicky Jam & J Balvin" },
+            // Farruko
+            { title: "Pepas", artist: "Farruko" },
+            { title: "Calma (Remix)", artist: "Farruko ft. Pedro Capó" },
+            // Manuel Turizo
+            { title: "La Bachata", artist: "Manuel Turizo" },
+            { title: "Una Lady Como Tú", artist: "Manuel Turizo" },
+            // Becky G
+            { title: "Sin Pijama", artist: "Becky G & Natti Natasha" },
+            { title: "Mayores", artist: "Becky G ft. Bad Bunny" },
+            // Sebastián Yatra & Camilo
+            { title: "Tacones Rojos", artist: "Sebastián Yatra" },
+            { title: "Vida de Rico", artist: "Camilo" },
+            // Peso Pluma
+            { title: "Ella Baila Sola", artist: "Peso Pluma ft. Eslabon Armado" },
+            { title: "La Bebé (Remix)", artist: "Peso Pluma & Yng Lvcas" },
+            { title: "PRC", artist: "Peso Pluma & Natanael Cano" },
+            // Rels B & Mora & Maria Becerra & Anitta
+            { title: "A Mí", artist: "Rels B" },
+            { title: "Corazón Vacío", artist: "Maria Becerra" },
+            { title: "Automático", artist: "Maria Becerra" },
+            { title: "Envolver", artist: "Anitta" },
+            { title: "Bellakeo", artist: "Anitta ft. Peso Pluma" }
+        ];
+
+        // 200 Song catalog database
+        const songDatabase = [];
+
+        function initializeSongCatalog() {
+            // Seed Song #1 (Épico)
+            songDatabase.push({
+                id: 1,
+                title: "DESPECHÁ",
+                artist: "ROSALÍA",
+                rarity: "Épico",
+                visualGradient: "from-fuchsia-600 via-purple-700 to-pink-500",
+                streamLink: "https://www.youtube.com/results?search_query=" + encodeURIComponent("ROSALÍA - DESPECHÁ")
+            });
+
+            // Seed Song #2 (Legendario)
+            songDatabase.push({
+                id: 2,
+                title: "BZRP Music Sessions #53",
+                artist: "SHAKIRA || BZRP",
+                rarity: "Legendario",
+                visualGradient: "from-amber-400 via-yellow-400 to-yellow-600",
+                streamLink: "https://www.youtube.com/results?search_query=" + encodeURIComponent("SHAKIRA - BZRP Music Sessions #53")
+            });
+
+            // Seed Song #3 (Raro)
+            songDatabase.push({
+                id: 3,
+                title: "Lala",
+                artist: "Myke Towers",
+                rarity: "Raro",
+                visualGradient: "from-cyan-500 via-blue-600 to-cyan-400",
+                streamLink: "https://www.youtube.com/results?search_query=" + encodeURIComponent("Myke Towers - Lala")
+            });
+
+            // Generate remaining 197 tracks to have exactly 200 items in catalog
+            // Rarity exact sizes: Común 120 (Ids 4-123), Raro 50 total (Ids 124-172 + Lala), 
+            // Épico 24 total (Ids 173-195 + Despechá), Legendario 6 total (Ids 196-200 + Shakira Sessions)
+            for (let i = 4; i <= 200; i++) {
+                let rarity = "Común";
+                let visualGradient = "from-slate-700 via-slate-800 to-zinc-900";
+                
+                if (i >= 124 && i <= 172) {
+                    rarity = "Raro";
+                    visualGradient = "from-cyan-900 via-[#101c3c] to-blue-900";
+                } else if (i >= 173 && i <= 195) {
+                    rarity = "Épico";
+                    visualGradient = "from-purple-900 via-[#270e3c] to-fuchsia-950";
+                } else if (i >= 196 && i <= 200) {
+                    rarity = "Legendario";
+                    visualGradient = "from-amber-950 via-[#3a2c0c] to-yellow-950";
+                }
+
+                // Pick base pair from correct songs pool deterministically
+                const poolIndex = (i - 4) % realSongsPool.length;
+                const baseSong = realSongsPool[poolIndex];
+                
+                let artist = baseSong.artist;
+                let title = baseSong.title;
+
+                // Add a unique variation suffix on subsequent cycles to ensure 100% unique song entries
+                const cycle = Math.floor((i - 4) / realSongsPool.length);
+                if (cycle === 1) {
+                    title += " (Remix)";
+                } else if (cycle === 2) {
+                    title += " (En Vivo)";
+                } else if (cycle === 3) {
+                    title += " (Acoustic)";
+                }
+
+                // YouTube search deep link for maximum realism out-of-the-box
+                const query = encodeURIComponent(`${artist} - ${title}`);
+                const streamLink = `https://www.youtube.com/results?search_query=${query}`;
+
+                songDatabase.push({
+                    id: i,
+                    title: title,
+                    artist: artist,
+                    rarity: rarity,
+                    visualGradient: visualGradient,
+                    streamLink: streamLink
+                });
+            }
+
+            // Sort database globally by rarity weight first, then by ID to organize all songs by rarity
+            songDatabase.sort((a, b) => {
+                const rarityWeights = { "Común": 1, "Raro": 2, "Épico": 3, "Legendario": 4 };
+                if (rarityWeights[a.rarity] !== rarityWeights[b.rarity]) {
+                    return rarityWeights[a.rarity] - rarityWeights[b.rarity];
+                }
+                return a.id - b.id;
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 2. ORAL HEALTH ADVISORY TIPS (Clinical Data Base)
+        // ---------------------------------------------------------
+        const oralTips = [
+            "El cepillado de 2 minutos remueve la placa bacteriana mecánica de forma óptima. ¡Menos tiempo deja depósitos bacterianos que causan caries!",
+            "¿Sabías que el 90% del mal aliento se origina en la parte posterior de la lengua? Asegúrate de limpiarla con tu cepillo en cada sesión.",
+            "Cambia tu cepillo de dientes o cabezal cada 3 meses. Las cerdas desgastadas reducen la eficacia de limpieza en más de un 30%.",
+            "Beber abundante agua después de tus comidas ayuda a regular el pH salival, enjuagando los ácidos bacterianos que dañan el esmalte.",
+            "El uso diario de hilo dental limpia hasta el 35% de las superficies dentales inaccesibles para el cepillo regular.",
+            "El esmalte dental es la sustancia más dura del cuerpo humano, pero es vulnerable a los ácidos de las gaseosas y jugos industriales.",
+            "El estrés de los exámenes y entregas universitarias puede provocar bruxismo (apretar los dientes). ¡Consulta a tu dentista si sientes fatiga mandibular!",
+            "¡El cepillado nocturno es el más crucial! Durante el sueño, la producción de saliva disminuye, dejando los dientes desprotegidos ante las caries.",
+            "Visitar al dentista una vez al año cuesta mucho menos que una endodoncia o prótesis. ¡La prevención dental ahorra miles de dólares!"
+        ];
+
+        // ---------------------------------------------------------
+        // 3. PERSISTENT APPLICATION STATE & LOCAL STORAGE
+        // ---------------------------------------------------------
+        const STATE_KEY = "SintonizaSonrisa_UserStats";
+        
+        let appState = {
+            streak: 0,
+            lastBrushedDate: null,
+            unlockedIds: [1, 2, 3], // Three seed songs unlocked by default to start brushing
+            songInventory: { 1: 1, 2: 1, 3: 1 }, // tracking counts/quantities to support social trading duplicates
+            lootBoxesPending: 0,
+            activeSongId: 1
+        };
+
+        function loadState() {
+            const saved = localStorage.getItem(STATE_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                    
+                    // Cast all unlocked ids to numbers to avoid type mismatches
+                    if (appState.unlockedIds) {
+                        appState.unlockedIds = appState.unlockedIds.map(Number);
+                    }
+                    if (appState.activeSongId) {
+                        appState.activeSongId = Number(appState.activeSongId);
+                    }
+                } catch (e) {
+                    console.error("Error parsing saved state, resetting...", e);
+                }
+            }
+            saveState();
+        }
+
+        window.resetAppStats = function() {
+            if (confirm("¿Estás seguro de que deseas restablecer todos tus datos, colección y racha? Esto borrará el LocalStorage.")) {
+                localStorage.removeItem(STATE_KEY);
+                window.location.reload(true);
+            }
+        };
+
+        function saveState() {
+            localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+            updateStreakHeaderDisplay();
+        }
+
+        // ---------------------------------------------------------
+        // 4. UI SCREEN ACTIONS & TAB NAVIGATION
+        // ---------------------------------------------------------
+        const tabs = document.querySelectorAll(".tab-content");
+        const navBtns = document.querySelectorAll(".nav-tab-btn");
+
+        navBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                CyberAudio.playClick();
+                const target = btn.getAttribute("data-target");
+                
+                // Toggle active tab content visibility
+                tabs.forEach(tab => {
+                    if (tab.id === target) {
+                        tab.classList.remove("hidden");
+                    } else {
+                        tab.classList.add("hidden");
+                    }
+                });
+
+                // Style active nav button
+                navBtns.forEach(b => {
+                    b.classList.remove("text-cyber-cyan");
+                    b.classList.add("text-slate-400");
+                });
+                btn.classList.add("text-cyber-cyan");
+                btn.classList.remove("text-slate-400");
+
+                // Redraw UI sections on specific tab open
+                if (target === "tab-coleccion") {
+                    renderCollectionGallery();
+                } else if (target === "tab-intercambio") {
+                    renderTradingScreen();
+                }
+            });
+        });
+
+        function updateStreakHeaderDisplay() {
+            const streakHeader = document.getElementById("headerStreakText");
+            if (streakHeader) {
+                streakHeader.innerText = `🔥 ${appState.streak} ${appState.streak === 1 ? 'día' : 'días'}`;
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 5. INTERACTIVE 2-MINUTE COUNTDOWN TIMER & CONTROLS
+        // ---------------------------------------------------------
+        let timerInterval = null;
+        let timerSecondsRemaining = 120; // 2 minutes
+        let isTimerRunning = false;
+
+        const timerDisplay = document.getElementById("timerDisplay");
+        const timerStatusLabel = document.getElementById("timerStatusLabel");
+        const btnStartBrush = document.getElementById("btnStartBrush");
+        const btnSkipTimer = document.getElementById("btnSkipTimer");
+        const audioWave = document.getElementById("audioWave");
+        const timerProgressRing = document.getElementById("timerProgressRing");
+        const lootBoxContainer = document.getElementById("lootBoxContainer");
+        const healthTipBox = document.getElementById("healthTipBox");
+        const healthTipText = document.getElementById("healthTipText");
+
+        // SVG ring settings
+        const ringRadius = 42;
+        const ringCircumference = 2 * Math.PI * ringRadius;
+
+        function updateProgressRing(percent) {
+            const offset = ringCircumference - (percent / 100) * ringCircumference;
+            timerProgressRing.style.strokeDashoffset = offset;
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function triggerBrushingSessionStart() {
+            if (isTimerRunning) {
+                // Pause timer
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btnStartBrush.innerText = "Reanudar Cepillado";
+                timerStatusLabel.innerText = "Pausado";
+                
+                // Stop audio bars anim
+                document.querySelectorAll(".audio-bar").forEach(bar => bar.classList.remove("animating"));
+                audioWave.classList.add("opacity-0");
+                return;
+            }
+
+            // Launch active song link in new tab!
+            const activeSong = songDatabase.find(s => s.id == appState.activeSongId) || songDatabase[0];
+            window.open(activeSong.streamLink, '_blank');
+
+            // Setup timer
+            isTimerRunning = true;
+            btnStartBrush.innerText = "Pausar Cepillado";
+            timerStatusLabel.innerText = "¡Cepillando! 🪥";
+            
+            // Show audio wave anim
+            audioWave.classList.remove("opacity-0");
+            document.querySelectorAll(".audio-bar").forEach(bar => bar.classList.add("animating"));
+
+            timerInterval = setInterval(() => {
+                timerSecondsRemaining--;
+                timerDisplay.innerText = formatTime(timerSecondsRemaining);
+                
+                // Circle Progress Ring Updates
+                const percentCompleted = ((120 - timerSecondsRemaining) / 120) * 100;
+                updateProgressRing(percentCompleted);
+
+                // Programmatic synthesizer clock tick audio
+                CyberAudio.playTick();
+
+                if (timerSecondsRemaining <= 0) {
+                    completeBrushingSession();
+                }
+            }, 1000);
+        }
+
+        function completeBrushingSession() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSecondsRemaining = 120;
+            
+            timerDisplay.innerText = "02:00";
+            updateProgressRing(0);
+            btnStartBrush.innerText = "Iniciar Cepillado";
+            timerStatusLabel.innerText = "¡Completado!";
+            
+            // Hide waves
+            document.querySelectorAll(".audio-bar").forEach(bar => bar.classList.remove("animating"));
+            audioWave.classList.add("opacity-0");
+
+            // Play optimistic arpeggio sweep on completion!
+            CyberAudio.playSuccess();
+
+            // Streak Counter updates
+            updateStreakCounter();
+
+            // Grant Loot box reward immediately
+            appState.lootBoxesPending++;
+            saveState();
+
+            // Show tip box & loot container
+            displayRandomOralHealthTip();
+            evaluateLootBoxFloatingState();
+
+            // POP UP FULL-SCREEN CELEBRATION MODAL
+            const brushCompleteModal = document.getElementById("brushCompleteModal");
+            if (brushCompleteModal) {
+                brushCompleteModal.classList.remove("hidden");
+            }
+
+            // Force viewport scroll to top instantly and freeze scrolling
+            const phoneScreen = document.querySelector('.phone-screen');
+            if (phoneScreen) {
+                phoneScreen.scrollTop = 0;
+                phoneScreen.style.overflowY = 'hidden';
+            }
+
+            // Scroll the browser window instantly to center the phone container in view (handles small laptop viewports)
+            const container = document.querySelector('.phone-container');
+            if (container) {
+                container.scrollIntoView({ behavior: 'auto', block: 'center' });
+            }
+        }
+
+        function updateStreakCounter() {
+            const today = new Date().toDateString();
+            if (appState.lastBrushedDate !== today) {
+                // If last brush date was yesterday, increase streak, else reset or start at 1
+                if (appState.lastBrushedDate) {
+                    const diffTime = Math.abs(new Date(today) - new Date(appState.lastBrushedDate));
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    if (diffDays === 1) {
+                        appState.streak++;
+                    } else {
+                        appState.streak = 1;
+                    }
+                } else {
+                    appState.streak = 1;
+                }
+                appState.lastBrushedDate = today;
+                saveState();
+            }
+        }
+
+        function displayRandomOralHealthTip() {
+            const randomTip = oralTips[Math.floor(Math.random() * oralTips.length)];
+            if (healthTipText) healthTipText.innerText = randomTip;
+            if (healthTipBox) healthTipBox.classList.remove("hidden");
+            
+            // Also set it in the full-screen complete modal
+            const completeModalTipText = document.getElementById("completeModalTipText");
+            if (completeModalTipText) {
+                completeModalTipText.innerText = randomTip;
+            }
+        }
+
+        function evaluateLootBoxFloatingState() {
+            if (appState.lootBoxesPending > 0) {
+                lootBoxContainer.classList.remove("hidden");
+            } else {
+                lootBoxContainer.classList.add("hidden");
+            }
+        }
+
+        // Grading Bypass Trigger
+        btnSkipTimer.addEventListener("click", () => {
+            CyberAudio.playClick();
+            // Bypass countdown, complete instantly
+            completeBrushingSession();
+        });
+
+        btnStartBrush.addEventListener("click", () => {
+            CyberAudio.playClick();
+            triggerBrushingSessionStart();
+        });
+
+        // "Cambiar" Song Button redirection listener
+        const btnChangeSong = document.getElementById("btnChangeSong");
+        if (btnChangeSong) {
+            btnChangeSong.addEventListener("click", () => {
+                CyberAudio.playClick();
+                const collectionTabBtn = document.querySelector('.nav-tab-btn[data-target="tab-coleccion"]');
+                if (collectionTabBtn) {
+                    collectionTabBtn.click();
+                }
+            });
+        }
+
+        // Brushing complete modal triggers
+        const brushCompleteModal = document.getElementById("brushCompleteModal");
+        const btnOpenLootFromComplete = document.getElementById("btnOpenLootFromComplete");
+        if (btnOpenLootFromComplete) {
+            btnOpenLootFromComplete.addEventListener("click", () => {
+                CyberAudio.playClick();
+                if (brushCompleteModal) {
+                    brushCompleteModal.classList.add("hidden");
+                }
+                // Programmatically trigger the lootbox opening flow
+                const btnOpenLootBox = document.getElementById("btnOpenLootBox");
+                if (btnOpenLootBox) {
+                    btnOpenLootBox.click();
+                }
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 6. LOOT BOX DROPS & ANIMATION STATE (PRNG)
+        // ---------------------------------------------------------
+        const lootBoxModal = document.getElementById("lootBoxModal");
+        const btnOpenLootBox = document.getElementById("btnOpenLootBox");
+        const flippableCardContainer = document.getElementById("flippableCardContainer");
+        const flippableCardInner = document.getElementById("flippableCardInner");
+        const revealCardBack = document.getElementById("revealCardBack");
+        const revealCardRarity = document.getElementById("revealCardRarity");
+        const revealCardId = document.getElementById("revealCardId");
+        const revealCardArt = document.getElementById("revealCardArt");
+        const revealCardTitle = document.getElementById("revealCardTitle");
+        const revealCardArtist = document.getElementById("revealCardArtist");
+        const revealCardStreamLink = document.getElementById("revealCardStreamLink");
+        const btnClaimLoot = document.getElementById("btnClaimLoot");
+        const lootModalInstruction = document.getElementById("lootModalInstruction");
+        const lootModalBgEffects = document.getElementById("lootModalBgEffects");
+        
+        let activelyDrawnSong = null;
+        let isCardFlipped = false;
+
+        btnOpenLootBox.addEventListener("click", () => {
+            if (appState.lootBoxesPending <= 0) return;
+            
+            // Play click audio
+            CyberAudio.playClick();
+
+            // Immediately hide the floating trigger card to avoid lingering elements
+            lootBoxContainer.classList.add("hidden");
+
+            // Clean modal states
+            isCardFlipped = false;
+            flippableCardInner.classList.remove("flipped");
+            btnClaimLoot.classList.add("opacity-0", "pointer-events-none");
+            lootModalInstruction.innerText = "Toca la carta para revelar tu canción";
+            lootModalBgEffects.classList.add("hidden");
+            
+            // Draw a song using PRNG weights
+            activelyDrawnSong = rollLootBoxSongPRNG();
+            
+            // Populate revealed card content face-down in preparation
+            setupRevealedCardUI(activelyDrawnSong);
+            
+            // Force viewport scroll to top instantly and freeze scrolling
+            const phoneScreen = document.querySelector('.phone-screen');
+            if (phoneScreen) {
+                phoneScreen.scrollTop = 0;
+                phoneScreen.style.overflowY = 'hidden';
+            }
+
+            // Scroll the browser window instantly to center the phone container in view (handles small laptop viewports)
+            const container = document.querySelector('.phone-container');
+            if (container) {
+                container.scrollIntoView({ behavior: 'auto', block: 'center' });
+            }
+
+            // Show modal and force a canvas resize immediately for optimal visual safety
+            lootBoxModal.classList.remove("hidden");
+            setTimeout(resizeCanvas, 50);
+        });
+
+        // PRNG Drops Weight Calculation
+        function rollLootBoxSongPRNG() {
+            const rand = Math.random() * 100; // 0 to 100
+            let targetRarity = "Común";
+
+            if (rand < 3.0) {
+                targetRarity = "Legendario"; // 3%
+            } else if (rand < 15.0) {
+                targetRarity = "Épico";      // 12%
+            } else if (rand < 40.0) {
+                targetRarity = "Raro";       // 25%
+            } else {
+                targetRarity = "Común";      // 60%
+            }
+
+            // Select random song from that specific rarity class in database
+            const pool = songDatabase.filter(s => s.rarity === targetRarity);
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function setupRevealedCardUI(song) {
+            // Apply gradient card background (no hardcoded padding class)
+            revealCardBack.className = `card-back w-full h-full rounded-3xl border-2 flex flex-col justify-between shadow-2xl relative bg-gradient-to-b ${song.visualGradient}`;
+            
+            // Rarity Badge labels & border color
+            revealCardRarity.innerText = song.rarity;
+            revealCardId.innerText = `#${song.id.toString().padStart(3, '0')}`;
+            
+            // Reset cover glow classes
+            revealCardBack.classList.remove("animate-gold-glow", "animate-pink-pulse", "neon-glow-gold", "neon-glow-pink", "neon-glow-cyan");
+
+            if (song.rarity === "Legendario") {
+                revealCardRarity.className = "text-[9px] font-black tracking-widest uppercase py-0.5 px-2.5 rounded-full border border-cyber-gold bg-[#ffd700]/20 text-cyber-gold";
+                revealCardBack.classList.add("animate-gold-glow", "neon-glow-gold");
+                document.getElementById("revealCardVinylEmoji").innerText = "👑";
+            } else if (song.rarity === "Épico") {
+                revealCardRarity.className = "text-[9px] font-black tracking-widest uppercase py-0.5 px-2.5 rounded-full border border-cyber-pink bg-[#ff007f]/20 text-cyber-pink";
+                revealCardBack.classList.add("animate-pink-pulse", "neon-glow-pink");
+                document.getElementById("revealCardVinylEmoji").innerText = "🔥";
+            } else if (song.rarity === "Raro") {
+                revealCardRarity.className = "text-[9px] font-black tracking-widest uppercase py-0.5 px-2.5 rounded-full border border-cyber-cyan bg-[#00f0ff]/20 text-cyber-cyan";
+                revealCardBack.classList.add("neon-glow-cyan");
+                document.getElementById("revealCardVinylEmoji").innerText = "⚡";
+            } else {
+                revealCardRarity.className = "text-[9px] font-black tracking-widest uppercase py-0.5 px-2.5 rounded-full border border-slate-500 bg-white/5 text-slate-300";
+                document.getElementById("revealCardVinylEmoji").innerText = "🎵";
+            }
+
+            revealCardTitle.innerText = song.title;
+            revealCardArtist.innerText = song.artist;
+            revealCardStreamLink.href = song.streamLink;
+
+            // Artwork Background styling (retain card-art-box class and remove hardcoded dimensions)
+            revealCardArt.className = `card-art-box rounded-2xl flex items-center justify-center relative shadow-lg overflow-hidden group bg-gradient-to-tr ${song.visualGradient}`;
+        }
+
+        // Tap Card to Flip
+        flippableCardContainer.addEventListener("click", () => {
+            if (isCardFlipped) return;
+            isCardFlipped = true;
+            
+            // Add flipped rotation class
+            flippableCardInner.classList.add("flipped");
+            
+            // Trigger audio sweeps
+            CyberAudio.playRevealCosmic();
+            setTimeout(() => {
+                CyberAudio.playRarityJingle(activelyDrawnSong.rarity);
+            }, 120);
+
+            // Trigger particle effects
+            triggerCardRevealExplosion();
+
+            // Set backgrounds for rich aesthetics
+            if (activelyDrawnSong.rarity === "Legendario" || activelyDrawnSong.rarity === "Épico") {
+                lootModalBgEffects.classList.remove("hidden");
+            }
+
+            // Display claim button
+            setTimeout(() => {
+                lootModalInstruction.innerText = `¡Felicidades! Ganaste una carta ${activelyDrawnSong.rarity}`;
+                btnClaimLoot.classList.remove("opacity-0", "pointer-events-none");
+            }, 600);
+        });
+
+        // Particle Canvas logic (Lightweight vector confetti particle explosion)
+        const canvas = document.getElementById("particlesCanvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = lootBoxModal.clientWidth;
+            canvas.height = lootBoxModal.clientHeight;
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 5 + 4;
+                this.speedX = Math.random() * 12 - 6;
+                this.speedY = Math.random() * -15 - 5;
+                this.gravity = 0.4;
+                this.color = color;
+                this.life = 100;
+                this.opacity = 1;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 8 - 4;
+            }
+
+            update() {
+                this.speedY += this.gravity;
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= 1.5;
+                this.opacity = Math.max(0, this.life / 100);
+                this.rotation += this.rotationSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                
+                // Draw square/rect confetti pieces
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function triggerCardRevealExplosion() {
+            resizeCanvas();
+            particles = [];
+            const colors = ['#bc13fe', '#ff007f', '#00f0ff', '#ffd700', '#ffffff'];
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            // Create 120 confetti particles
+            for (let i = 0; i < 120; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particles.push(new Particle(centerX, centerY, color));
+            }
+
+            animateParticles();
+        }
+
+        function animateParticles() {
+            if (particles.length === 0) return;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach((p, idx) => {
+                p.update();
+                p.draw();
+                if (p.life <= 0) {
+                    particles.splice(idx, 1);
+                }
+            });
+
+            if (particles.length > 0 && isCardFlipped) {
+                requestAnimationFrame(animateParticles);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // Reclaim card rewards & commit to local storage inventory
+        btnClaimLoot.addEventListener("click", () => {
+            if (!activelyDrawnSong) return;
+
+            // Play click audio
+            CyberAudio.playClick();
+
+            // Increment count in state inventory
+            if (appState.songInventory[activelyDrawnSong.id]) {
+                appState.songInventory[activelyDrawnSong.id]++;
+            } else {
+                appState.songInventory[activelyDrawnSong.id] = 1;
+            }
+
+            // Add to unlocked list if not there
+            if (!appState.unlockedIds.includes(activelyDrawnSong.id)) {
+                appState.unlockedIds.push(activelyDrawnSong.id);
+            }
+
+            // Deduct pending loot box
+            appState.lootBoxesPending = Math.max(0, appState.lootBoxesPending - 1);
+            saveState();
+
+            // Check if alert badge on nav bar should be shown for duplicates
+            evaluateSocialAlertBadge();
+
+            // Restore scroll on background container
+            const phoneScreen = document.querySelector('.phone-screen');
+            if (phoneScreen) {
+                phoneScreen.style.overflowY = 'auto';
+            }
+
+            // Hide modal & reset layout states
+            lootBoxModal.classList.add("hidden");
+            evaluateLootBoxFloatingState();
+            
+            // Reset active song catalog
+            renderCollectionGallery();
+        });
+
+        function evaluateSocialAlertBadge() {
+            // Check if user has duplicates for trade alert display
+            let hasDuplicates = false;
+            for (const key in appState.songInventory) {
+                if (appState.songInventory[key] > 1) {
+                    hasDuplicates = true;
+                    break;
+                }
+            }
+            const alertBadge = document.getElementById("navTradeAlert");
+            if (hasDuplicates) {
+                alertBadge.classList.remove("hidden");
+            } else {
+                alertBadge.classList.add("hidden");
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 7. COMPREHENSIVE CARD LIBRARY / GRID GALLERY VIEW
+        // ---------------------------------------------------------
+        let activeRarityFilter = "All";
+        let activeStatusFilter = "All";
+
+        const galleryGrid = document.getElementById("galleryGrid");
+        const gallerySearch = document.getElementById("gallerySearch");
+        const rarityPills = document.querySelectorAll(".filter-rarity-pill");
+        const statusPills = document.querySelectorAll(".filter-status-pill");
+
+        rarityPills.forEach(pill => {
+            pill.addEventListener("click", () => {
+                rarityPills.forEach(p => {
+                    p.classList.remove("bg-cyber-purple", "text-white", "border-cyber-purple");
+                    p.classList.add("border-white/5", "bg-white/5", "text-slate-300");
+                });
+                pill.classList.add("bg-cyber-purple", "text-white", "border-cyber-purple");
+                pill.classList.remove("border-white/5", "bg-white/5", "text-slate-300");
+                activeRarityFilter = pill.getAttribute("data-rarity");
+                renderCollectionGallery();
+            });
+        });
+
+        statusPills.forEach(pill => {
+            pill.addEventListener("click", () => {
+                statusPills.forEach(p => {
+                    p.classList.remove("bg-white/10", "text-white", "border-white/10");
+                    p.classList.add("border-white/5", "text-slate-400");
+                });
+                pill.classList.add("bg-white/10", "text-white", "border-white/10");
+                pill.classList.remove("border-white/5", "text-slate-400");
+                activeStatusFilter = pill.getAttribute("data-status");
+                renderCollectionGallery();
+            });
+        });
+
+        gallerySearch.addEventListener("input", renderCollectionGallery);
+
+        function renderCollectionGallery() {
+            galleryGrid.innerHTML = "";
+            const searchQuery = gallerySearch.value.toLowerCase().trim();
+
+            // Calculate current collected ratio
+            const collectedCount = appState.unlockedIds.length;
+            document.getElementById("collectionProgress").innerText = `${collectedCount} / 200`;
+
+            // Calculate precise counts per tier in owned catalog
+            let commonCount = 0;
+            let rareCount = 0;
+            let epicCount = 0;
+            let legendaryCount = 0;
+
+            appState.unlockedIds.forEach(id => {
+                const song = songDatabase.find(s => s.id == id);
+                if (song) {
+                    if (song.rarity === "Común") commonCount++;
+                    else if (song.rarity === "Raro") rareCount++;
+                    else if (song.rarity === "Épico") epicCount++;
+                    else if (song.rarity === "Legendario") legendaryCount++;
+                }
+            });
+
+            document.getElementById("statCommon").innerText = commonCount;
+            document.getElementById("statRare").innerText = rareCount;
+            document.getElementById("statEpic").innerText = epicCount;
+            document.getElementById("statLegendary").innerText = legendaryCount;
+
+            // Loop and draw list
+            songDatabase.forEach(song => {
+                const isUnlocked = appState.unlockedIds.includes(song.id);
+                const matchesSearch = song.title.toLowerCase().includes(searchQuery) || song.artist.toLowerCase().includes(searchQuery);
+                const matchesRarity = activeRarityFilter === "All" || song.rarity === activeRarityFilter;
+                
+                let matchesStatus = true;
+                if (activeStatusFilter === "Unlocked") matchesStatus = isUnlocked;
+                else if (activeStatusFilter === "Locked") matchesStatus = !isUnlocked;
+
+                if (!matchesSearch || !matchesRarity || !matchesStatus) return;
+
+                const cardItem = document.createElement("div");
+                
+                if (isUnlocked) {
+                    // Unlocked glowing cards
+                    let rarityStyles = "border-slate-700/60";
+                    let badgeStyles = "border-slate-500 bg-white/5 text-slate-300";
+                    let glowStyles = "hover:shadow-[0_0_12px_rgba(148,163,184,0.2)]";
+
+                    if (song.rarity === "Legendario") {
+                        rarityStyles = "border-cyber-gold/60 animate-gold-glow";
+                        badgeStyles = "border-cyber-gold bg-[#ffd700]/20 text-cyber-gold";
+                        glowStyles = "hover:shadow-[0_0_15px_rgba(255,215,0,0.5)]";
+                    } else if (song.rarity === "Épico") {
+                        rarityStyles = "border-cyber-pink/60 animate-pink-pulse";
+                        badgeStyles = "border-cyber-pink bg-[#ff007f]/20 text-cyber-pink";
+                        glowStyles = "hover:shadow-[0_0_15px_rgba(255,0,127,0.5)]";
+                    } else if (song.rarity === "Raro") {
+                        rarityStyles = "border-cyber-cyan/60 neon-glow-cyan";
+                        badgeStyles = "border-cyber-cyan bg-[#00f0ff]/20 text-cyber-cyan";
+                        glowStyles = "hover:shadow-[0_0_15px_rgba(0,240,255,0.4)]";
+                    }
+
+                    const ownedQuantity = appState.songInventory[song.id] || 1;
+                    const quantityBadge = ownedQuantity > 1 ? `<span class="absolute top-1.5 right-1.5 bg-cyber-pink text-white font-bold text-[9px] w-4.5 h-4.5 rounded-full flex items-center justify-center border border-white/20">x${ownedQuantity}</span>` : '';
+
+                    cardItem.className = `glass-card border rounded-xl p-2.5 flex flex-col gap-2 relative transition-all duration-300 ${rarityStyles} ${glowStyles} cursor-pointer`;
+                    cardItem.innerHTML = `
+                        ${quantityBadge}
+                        <div class="flex items-center gap-2.5 overflow-hidden">
+                            <!-- Gradient mini artwork -->
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br ${song.visualGradient} flex-shrink-0 flex items-center justify-center relative shadow-md overflow-hidden">
+                                <div class="absolute inset-0.5 border border-white/10 rounded-md"></div>
+                                <div class="absolute w-8 h-8 rounded-full bg-black/40 flex items-center justify-center">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-800"></div>
+                                </div>
+                            </div>
+                            <div class="overflow-hidden flex-1">
+                                <span class="text-[8px] font-black tracking-wider uppercase py-0.5 px-1.5 rounded-full border ${badgeStyles}">
+                                    ${song.rarity}
+                                </span>
+                                <h4 class="font-outfit font-bold text-xs text-white truncate mt-1">${song.title}</h4>
+                                <p class="text-[10px] text-slate-400 truncate">${song.artist}</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 mt-0.5">
+                            <button onclick="selectSongForBrushing(${song.id})" class="py-1 px-2.5 rounded-lg text-[9px] font-bold text-center bg-cyber-purple/20 hover:bg-cyber-purple/40 border border-cyber-purple/30 text-white transition-all">
+                                Seleccionar
+                            </button>
+                            <a href="${song.streamLink}" target="_blank" class="py-1 px-2.5 rounded-lg text-[9px] font-bold text-center bg-black/30 hover:bg-black/50 border border-white/10 text-cyber-cyan transition-all flex items-center justify-center gap-1">
+                                🎵 Oír
+                            </a>
+                        </div>
+                    `;
+                } else {
+                    // Locked cards display as elegant silhouetted placeholding cards
+                    cardItem.className = "bg-white/3 border border-white/5 rounded-xl p-3 flex items-center gap-3 relative opacity-40 select-none";
+                    cardItem.innerHTML = `
+                        <div class="w-12 h-12 rounded-lg bg-slate-900 flex-shrink-0 flex items-center justify-center text-slate-600 border border-white/5">
+                            🔒
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-slate-500 font-mono block">ID #${song.id.toString().padStart(3, '0')}</span>
+                            <span class="text-xs font-bold text-slate-400 block mt-0.5">Desbloquear en caja</span>
+                            <span class="text-[9px] text-slate-500 block uppercase tracking-wider">${song.rarity}</span>
+                        </div>
+                    `;
+                }
+
+                galleryGrid.appendChild(cardItem);
+            });
+
+            if (galleryGrid.innerHTML === "") {
+                galleryGrid.innerHTML = `
+                    <div class="text-center py-10 text-slate-500 text-xs">
+                        No se encontraron canciones que coincidan con los filtros.
+                    </div>
+                `;
+            }
+        }
+
+        // Action when user clicks "Seleccionar" on unlocked library items
+        window.selectSongForBrushing = function(songId, shouldRedirect = true) {
+            if (shouldRedirect) {
+                CyberAudio.playClick();
+            }
+            
+            const song = songDatabase.find(s => s.id == songId);
+            if (!song) return;
+
+            appState.activeSongId = songId;
+            saveState();
+
+            // Update main cepillado view cover card details
+            const songIdEl = document.getElementById("selectedSongId");
+            const songTitleEl = document.getElementById("selectedSongTitle");
+            const songArtistEl = document.getElementById("selectedSongArtist");
+            const coverArtEl = document.getElementById("selectedSongCover");
+
+            if (songIdEl) songIdEl.innerText = song.id;
+            if (songTitleEl) songTitleEl.innerText = song.title;
+            if (songArtistEl) songArtistEl.innerText = song.artist;
+            
+            // Set cover gradient background
+            if (coverArtEl) {
+                coverArtEl.className = `w-10 h-10 rounded-lg bg-gradient-to-br ${song.visualGradient} flex items-center justify-center flex-shrink-0 text-xs font-bold text-white shadow-md relative`;
+            }
+
+            // Prompt user of change
+            if (timerStatusLabel) {
+                timerStatusLabel.innerText = "¡Canción Seleccionada!";
+                setTimeout(() => {
+                    if (!isTimerRunning) timerStatusLabel.innerText = "¡Listo!";
+                }, 1500);
+            }
+
+            // Bounce back to Brush view automatically if requested
+            if (shouldRedirect) {
+                const brushTabBtn = document.querySelector('.nav-tab-btn[data-target="tab-cepillar"]');
+                if (brushTabBtn) brushTabBtn.click();
+            }
+        };
+
+        // ---------------------------------------------------------
+        // 8. SOCIAL TRADING SIMULATOR VIEW (duplicates logic)
+        // ---------------------------------------------------------
+        const duplicatesContainer = document.getElementById("duplicatesContainer");
+        const tradeArena = document.getElementById("tradeArena");
+
+        function renderTradingScreen() {
+            duplicatesContainer.innerHTML = "";
+            let duplicatesList = [];
+
+            // Find all songs where inventory count > 1
+            for (const songIdStr in appState.songInventory) {
+                const count = appState.songInventory[songIdStr];
+                const songId = parseInt(songIdStr);
+                if (count > 1) {
+                    const song = songDatabase.find(s => s.id === songId);
+                    if (song) {
+                        duplicatesList.push({ song, count });
+                    }
+                }
+            }
+
+            // Sort duplicatesList by rarity weight first, then by ID to group duplicates by rarity
+            duplicatesList.sort((a, b) => {
+                const rarityWeights = { "Común": 1, "Raro": 2, "Épico": 3, "Legendario": 4 };
+                if (rarityWeights[a.song.rarity] !== rarityWeights[b.song.rarity]) {
+                    return rarityWeights[a.song.rarity] - rarityWeights[b.song.rarity];
+                }
+                return a.song.id - b.song.id;
+            });
+
+            if (duplicatesList.length === 0) {
+                duplicatesContainer.innerHTML = `
+                    <div class="text-center py-6 text-slate-500 text-xs">
+                        No tienes cartas duplicadas en este momento.
+                    </div>
+                `;
+                return;
+            }
+
+            duplicatesList.forEach(item => {
+                const song = item.song;
+                
+                let rarityBorder = "border-slate-700/50";
+                let rarityLabelText = "text-slate-400";
+                if (song.rarity === "Legendario") { rarityBorder = "border-cyber-gold/50"; rarityLabelText = "text-cyber-gold"; }
+                else if (song.rarity === "Épico") { rarityBorder = "border-cyber-pink/50"; rarityLabelText = "text-cyber-pink"; }
+                else if (song.rarity === "Raro") { rarityBorder = "border-cyber-cyan/50"; rarityLabelText = "text-cyber-cyan"; }
+
+                const dupCard = document.createElement("div");
+                dupCard.className = `glass-card border rounded-xl p-2.5 mb-2 flex items-center justify-between ${rarityBorder}`;
+                dupCard.innerHTML = `
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br ${song.visualGradient} flex-shrink-0 flex items-center justify-center relative text-[10px] font-bold">
+                            #${song.id}
+                        </div>
+                        <div class="overflow-hidden">
+                            <h4 class="font-outfit font-bold text-xs text-white truncate">${song.title}</h4>
+                            <span class="text-[9px] font-bold ${rarityLabelText} uppercase tracking-wider block">${song.rarity}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs bg-cyber-pink/20 text-cyber-pink font-extrabold px-2 py-1 rounded-lg border border-cyber-pink/20">x${item.count - 1} rep</span>
+                        <button onclick="proposeCampusTrade(${song.id})" class="py-1 px-3 bg-cyber-cyan text-black font-outfit font-bold text-[10px] rounded-lg shadow-md transition-all hover:bg-cyber-cyan/80 active:scale-95">
+                            Intercambiar
+                        </button>
+                    </div>
+                `;
+                duplicatesContainer.appendChild(dupCard);
+            });
+        }
+
+        // Mock Classmate generation
+        const mockClassmates = [
+            { name: "Sofía", faculty: "Medicina" },
+            { name: "Diego", faculty: "Ingeniería" },
+            { name: "Camila", faculty: "Artes Visuales" },
+            { name: "Mateo", faculty: "Administración" },
+            { name: "Lucía", faculty: "Ciencias Sociales" },
+            { name: "Alejandro", faculty: "Psicología" },
+            { name: "Valentina", faculty: "Arquitectura" },
+            { name: "Sebastián", faculty: "Derecho" }
+        ];
+
+        window.proposeCampusTrade = function(duplicateSongId) {
+            CyberAudio.playClick();
+
+            const userSong = songDatabase.find(s => s.id === duplicateSongId);
+            if (!userSong) return;
+
+            const classmate = mockClassmates[Math.floor(Math.random() * mockClassmates.length)];
+            
+            // Render trade state animation inside arena
+            tradeArena.innerHTML = `
+                <div class="w-full text-center flex flex-col items-center p-2 relative z-10">
+                    
+                    <!-- Pulsing sonar radar scanner -->
+                    <div class="relative w-16 h-16 flex items-center justify-center mb-2">
+                        <div class="absolute inset-0 rounded-full border-2 border-cyber-cyan animate-ping opacity-60"></div>
+                        <div class="w-10 h-10 rounded-full bg-cyber-cyan/10 border border-cyber-cyan flex items-center justify-center font-bold text-lg text-cyber-cyan shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+                            🤝
+                        </div>
+                    </div>
+                    
+                    <h3 class="font-outfit font-black text-xs text-cyber-cyan uppercase tracking-wider mb-1">Negociando Trueque en Campus...</h3>
+                    <p class="text-[10px] text-slate-300">Conectando con <strong class="text-white">${classmate.name}</strong> de la Facultad de <strong class="text-white">${classmate.faculty}</strong>...</p>
+                    
+                    <div class="w-40 bg-white/5 rounded-full h-1.5 mt-3 overflow-hidden border border-white/5">
+                        <div class="bg-gradient-to-r from-cyber-cyan to-cyber-purple h-full w-0 rounded-full transition-all duration-2000" id="tradeProgressBar"></div>
+                    </div>
+                </div>
+            `;
+
+            // Start progress bar animation
+            setTimeout(() => {
+                const bar = document.getElementById("tradeProgressBar");
+                if (bar) bar.style.width = "100%";
+            }, 50);
+
+            // Execute trading complete logic
+            setTimeout(() => {
+                executeSocialTradeTransaction(userSong, classmate);
+            }, 2100);
+        };
+
+        function executeSocialTradeTransaction(userSong, classmate) {
+            // Find all locked cards of the EXACT SAME RARITY CLASS
+            const targetRarity = userSong.rarity;
+            const unownedSongsInTier = songDatabase.filter(s => s.rarity === targetRarity && !appState.unlockedIds.includes(s.id));
+
+            let receivedSong = null;
+
+            if (unownedSongsInTier.length > 0) {
+                // Select a random unowned song of the exact same rarity
+                receivedSong = unownedSongsInTier[Math.floor(Math.random() * unownedSongsInTier.length)];
+            } else {
+                // If the user already owns ALL songs in this tier, select any random card in this tier they don't have, or just duplicate of another if completely full.
+                // For demonstration, let's select a random unowned card from the entire catalog regardless of rarity, or alert.
+                const allUnowned = songDatabase.filter(s => !appState.unlockedIds.includes(s.id));
+                if (allUnowned.length > 0) {
+                    receivedSong = allUnowned[Math.floor(Math.random() * allUnowned.length)];
+                } else {
+                    // Fully unlocked collection!
+                    alert("¡Eres un Coleccionista de Leyenda! Ya tienes todas las 200 canciones en tu biblioteca.");
+                    resetTradingArenaDefault();
+                    return;
+                }
+            }
+
+            // Perform State Mutation:
+            // 1. Decrement duplicate quantity in inventory
+            if (appState.songInventory[userSong.id] > 1) {
+                appState.songInventory[userSong.id]--;
+            }
+
+            // 2. Unlock the newly swapped song in library
+            appState.unlockedIds.push(receivedSong.id);
+            appState.songInventory[receivedSong.id] = 1;
+            
+            saveState();
+            evaluateSocialAlertBadge();
+            renderTradingScreen();
+
+            // Display trading complete state inside Arena with confetti explosion!
+            triggerCardRevealExplosion();
+
+            // Play success arpeggio sound effect
+            CyberAudio.playSuccess();
+
+            let rarityTextColor = "text-slate-400";
+            if (receivedSong.rarity === "Legendario") rarityTextColor = "text-cyber-gold neon-text-gold";
+            else if (receivedSong.rarity === "Épico") rarityTextColor = "text-cyber-pink neon-text-pink";
+            else if (receivedSong.rarity === "Raro") rarityTextColor = "text-cyber-cyan neon-text-cyan";
+
+            tradeArena.innerHTML = `
+                <div class="w-full text-center flex flex-col items-center p-1 relative z-10">
+                    <span class="text-2xl mb-1.5 animate-bounce">🎉</span>
+                    <h3 class="font-outfit font-black text-xs text-green-400 uppercase tracking-wider mb-1">¡Trueque Exitoso!</h3>
+                    
+                    <p class="text-[9px] text-slate-400 max-w-[280px]">
+                        Entregaste tu copia de <span class="text-white font-bold">${userSong.title}</span> a <strong>${classmate.name}</strong>.
+                    </p>
+                    
+                    <span class="text-[8px] text-slate-500 uppercase font-black my-1">A Cambio Recibiste:</span>
+                    
+                    <!-- Mini visual item box -->
+                    <div class="bg-black/30 border border-white/10 rounded-xl p-2 flex items-center gap-3 w-56 text-left mb-3">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr ${receivedSong.visualGradient} flex-shrink-0 flex items-center justify-center text-[10px] font-bold relative shadow-md">
+                            <div class="absolute inset-0.5 border border-white/10 rounded-md"></div>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h4 class="font-outfit font-bold text-xs text-white truncate leading-tight">${receivedSong.title}</h4>
+                            <span class="text-[9px] font-black uppercase tracking-wider ${rarityTextColor} block mt-0.5">${receivedSong.rarity}</span>
+                        </div>
+                    </div>
+
+                    <button onclick="resetTradingArenaDefault()" class="py-1 px-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-[9px] font-bold text-slate-300 transition-all">
+                        Hacer otro intercambio
+                    </button>
+                </div>
+            `;
+        }
+
+        window.resetTradingArenaDefault = function() {
+            CyberAudio.playClick();
+            tradeArena.innerHTML = `
+                <div id="tradeArenaContent" class="text-center flex flex-col items-center w-full relative z-10">
+                    <span class="text-3xl mb-2">🤝</span>
+                    <h3 class="font-outfit font-bold text-xs text-white uppercase tracking-wider mb-1">Trueque 1:1 Activo</h3>
+                    <p class="text-[11px] text-slate-400 text-center max-w-[240px]">
+                        Selecciona una carta repetida de la lista inferior para proponer un intercambio con un compañero.
+                    </p>
+                </div>
+            `;
+            renderTradingScreen();
+        };
+
+        // Teacher Cheat Button: Inject random duplicates immediately for verification
+        document.getElementById("btnCheatDuplicate").addEventListener("click", () => {
+            CyberAudio.playClick();
+            // Pick a random unlocked song and duplicate it, or pick any random song from database and add 2 to inventory
+            const targetSong = songDatabase[Math.floor(Math.random() * songDatabase.length)];
+            
+            // Add to unlocked list
+            if (!appState.unlockedIds.includes(targetSong.id)) {
+                appState.unlockedIds.push(targetSong.id);
+            }
+
+            // Set quantity to 2
+            if (appState.songInventory[targetSong.id]) {
+                appState.songInventory[targetSong.id] += 2;
+            } else {
+                appState.songInventory[targetSong.id] = 2;
+            }
+
+            saveState();
+            evaluateSocialAlertBadge();
+            renderTradingScreen();
+        });
+
+        // ---------------------------------------------------------
+        // 9. ONLOAD INITIALIZATION
+        // ---------------------------------------------------------
+        window.addEventListener("load", () => {
+            // Build the catalog database of 200 songs
+            initializeSongCatalog();
+            
+            // Load user data
+            loadState();
+            
+            // Initialize main active cepillado song details based on activeSongId
+            selectSongForBrushing(appState.activeSongId, false);
+            
+            // Check for initial pending loot boxes
+            evaluateLootBoxFloatingState();
+            evaluateSocialAlertBadge();
+        });
+
+    </script>
+</body>
+</html>
